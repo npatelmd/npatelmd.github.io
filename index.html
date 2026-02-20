@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neel N. Patel, MD — Cardiovascular Medicine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1117;
+    --paper: #f5f2ec;
+    --cream: #ede8df;
+    --gold: #b8935a;
+    --gold-light: #d4a96a;
+    --muted: #7a7265;
+    --border: rgba(0,0,0,0.1);
+    --red-accent: #8b1a1a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245,242,236,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    padding: 6rem 4rem 4rem 6rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute; right: 0; top: 10%; bottom: 10%;
+    width: 1px; background: var(--border);
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-credentials {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    max-width: 420px;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; text-decoration: none; transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--paper);
+  }
+  .btn-primary:hover { background: var(--gold); }
+  .btn-outline {
+    border: 1px solid var(--ink); color: var(--ink); background: transparent;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 5rem 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: 'MD';
+    position: absolute; right: -1rem; bottom: 3rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14rem; font-weight: 300;
+    color: rgba(0,0,0,0.04); line-height: 1;
+    pointer-events: none; user-select: none;
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+  }
+  .stat-item {}
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 600; line-height: 1;
+    color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .stat-number span { color: var(--gold); }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500;
+  }
+  .hero-affiliation {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero-affiliation p {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.8rem; font-weight: 500;
+  }
+  .affil-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400; color: var(--ink);
+    line-height: 1.4;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6rem; }
+  section:nth-child(even) { background: var(--cream); }
+
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 300; letter-spacing: -0.01em;
+  }
+  .section-line {
+    flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 5fr 4fr; gap: 6rem; }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.9; margin-bottom: 1.5rem; color: #2a2520;
+  }
+  .about-text p:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300; font-style: italic;
+    color: var(--ink); line-height: 1.6;
+  }
+  .about-sidebar {}
+  .sidebar-block {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 0;
+  }
+  .sidebar-block:last-child { border-bottom: 1px solid var(--border); }
+  .sidebar-label {
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  .sidebar-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; color: var(--ink); line-height: 1.5;
+  }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .tag {
+    font-size: 0.7rem; letter-spacing: 0.08em;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border); color: var(--muted);
+    font-weight: 500; text-transform: uppercase;
+  }
+
+  /* ── EDUCATION & TRAINING ── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 10px; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item {
+    display: grid; grid-template-columns: 220px 1fr;
+    gap: 2rem; margin-bottom: 3.5rem; position: relative;
+    padding-left: 2.5rem;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: 6px; top: 8px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--gold); border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  .tl-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--muted); padding-top: 0.2rem;
+    letter-spacing: 0.05em;
+  }
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600; margin-bottom: 0.3rem;
+  }
+  .tl-institution {
+    font-size: 0.88rem; color: var(--muted); margin-bottom: 0.3rem;
+  }
+  .tl-location {
+    font-size: 0.78rem; color: var(--gold); letter-spacing: 0.05em;
+  }
+
+  /* ── RESEARCH / PUBLICATIONS ── */
+  .pub-filter {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 3rem;
+  }
+  .filter-btn {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.5rem 1.2rem; border: 1px solid var(--border);
+    background: transparent; color: var(--muted); cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif; font-weight: 500;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--ink); color: var(--paper); border-color: var(--ink);
+  }
+  .pub-list { display: flex; flex-direction: column; gap: 0; }
+  .pub-item {
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 60px 1fr;
+    gap: 1.5rem; align-items: start;
+    transition: background 0.2s;
+  }
+  .pub-item:hover { background: rgba(184,147,90,0.04); }
+  .pub-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--gold); padding-top: 0.3rem;
+  }
+  .pub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; line-height: 1.4;
+  }
+  .pub-authors { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
+  .pub-journal {
+    font-size: 0.78rem; font-style: italic; color: var(--gold);
+  }
+  .pub-badge {
+    display: inline-block; font-size: 0.65rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.2rem 0.6rem;
+    background: var(--gold); color: white; margin-left: 0.5rem; font-style: normal;
+  }
+
+  /* ── AWARDS ── */
+  .awards-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+    background: var(--border);
+  }
+  .award-item {
+    background: var(--paper);
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: background 0.25s;
+  }
+  .award-item:hover { background: var(--cream); }
+  .award-item::before {
+    content: '★';
+    position: absolute; right: 1rem; top: 1rem;
+    font-size: 0.7rem; color: var(--gold); opacity: 0.6;
+  }
+  .award-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; line-height: 1.4;
+  }
+  .award-org { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── SOCIETIES ── */
+  .society-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .society-item {
+    border: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .society-item:hover { border-color: var(--gold); background: rgba(184,147,90,0.04); }
+  .society-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
+  }
+  .society-name { font-size: 0.88rem; color: var(--ink); }
+
+  /* ── CERTIFICATIONS ── */
+  .cert-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem;
+  }
+  .cert-item {
+    background: var(--cream);
+    padding: 1.8rem;
+    border-left: 3px solid var(--gold);
+    position: relative;
+  }
+  .cert-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem;
+  }
+  .cert-date { font-size: 0.78rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+  /* ── MEDIA ── */
+  .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+  .media-card {
+    border: 1px solid var(--border); padding: 2rem;
+    transition: all 0.25s; text-decoration: none; color: inherit; display: block;
+  }
+  .media-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .media-type {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 0.8rem;
+  }
+  .media-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; line-height: 1.4; margin-bottom: 0.5rem;
+  }
+  .media-source { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; }
+  .contact-left {}
+  .contact-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; font-style: italic;
+    line-height: 1.5; margin-bottom: 2.5rem; color: var(--ink);
+  }
+  .contact-item {
+    display: flex; gap: 1.5rem; margin-bottom: 1.5rem; align-items: flex-start;
+  }
+  .contact-icon {
+    width: 36px; height: 36px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; flex-shrink: 0; color: var(--gold);
+  }
+  .contact-details strong { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 0.2rem; }
+  .contact-details a, .contact-details span { font-size: 0.9rem; color: var(--ink); text-decoration: none; }
+  .contact-details a:hover { color: var(--gold); }
+  .contact-right {}
+  .profile-links { display: flex; flex-direction: column; gap: 1rem; }
+  .profile-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.5rem; border: 1px solid var(--border);
+    text-decoration: none; color: var(--ink);
+    transition: all 0.2s;
+  }
+  .profile-link:hover { border-color: var(--gold); background: rgba(184,147,90,0.05); }
+  .profile-link-name { font-size: 0.85rem; font-weight: 500; }
+  .profile-link-arrow { font-size: 0.8rem; color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(245,242,236,0.5);
+    padding: 2.5rem 6rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; letter-spacing: 0.05em;
+  }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── GBD SECTION ── */
+  .gbd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .gbd-item {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .gbd-item:hover { background: rgba(184,147,90,0.04); }
+  .gbd-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.98rem; font-weight: 600; line-height: 1.4; color: var(--ink);
+  }
+
+  /* ── VOLUNTEER ── */
+  .vol-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .vol-item { padding: 1.5rem; border-left: 2px solid var(--border); }
+  .vol-item:hover { border-left-color: var(--gold); }
+  .vol-role { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .vol-org { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; }
+  .vol-year { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 3rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .awards-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .tl-period { font-size: 0.7rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-name { animation-delay: 0.25s; }
+  .hero-credentials { animation-delay: 0.35s; }
+  .hero-tagline { animation-delay: 0.45s; }
+  .hero-cta-group { animation-delay: 0.55s; }
+  .hero-right > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 0.4s;
+  }
+  .stat-grid .stat-item:nth-child(1) { animation-delay: 0.5s; }
+  .stat-grid .stat-item:nth-child(2) { animation-delay: 0.6s; }
+  .stat-grid .stat-item:nth-child(3) { animation-delay: 0.7s; }
+  .stat-grid .stat-item:nth-child(4) { animation-delay: 0.8s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Neel N. Patel, MD</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Cardiovascular Medicine Fellow</div>
+    <h1 class="hero-name">Neel<br><em>Navinkumar</em><br>Patel</h1>
+    <p class="hero-credentials">MD · ABIM Certified</p>
+    <p class="hero-tagline">Cardiovascular disease fellow, clinical researcher, and innovator at the intersection of cardiovascular medicine and technology.</p>
+    <div class="hero-cta-group">
+      <a href="#research" class="btn btn-primary">View Research →</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-number">100<span>+</span></div>
+        <div class="stat-label">Publications &amp; Presentations</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">15<span>+</span></div>
+        <div class="stat-label">Journal Editorial Boards</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Hackathon Awards</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">500<span>+</span></div>
+        <div class="stat-label">Scholarly Citations</div>
+      </div>
+    </div>
+    <div class="hero-affiliation">
+      <p>Current Affiliation</p>
+      <div class="affil-name">Cardiovascular Disease Fellow<br>University of Tennessee Health Science Center – Nashville<br>Ascension St. Thomas Hospital</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>A physician-scientist with a passion for advancing cardiovascular care through rigorous research, clinical innovation, and technology.</p>
+      <p>Dr. Neel Patel is a Cardiovascular Disease Fellow at the University of Tennessee Health Science Center in Nashville, training under the mentorship of Dr. Timir Paul at Ascension St. Thomas Hospital. A graduate of B.J. Medical College in Ahmedabad, India, he completed his Internal Medicine residency at New York Medical College / Landmark Medical Center in Rhode Island before pursuing his cardiology fellowship.</p>
+      <p>Dr. Patel is nationally recognized for his work in interventional cardiology — including being unanimously selected as the national winner of the ACC Heart Tank for the Cardiovascular Investigator – Interventional Cardiology. His research spans TAVR outcomes, structural heart disease, artificial intelligence in cardiovascular medicine, and health disparities, with contributions to landmark global epidemiology studies including the Global Burden of Disease Study 2023.</p>
+      <p>He serves on multiple editorial boards, has mentored at MIT's Hacking Medicine Grand Hack, represents fellows at the Tennessee Medical Association House of Delegates, and is a passionate advocate for combining technology with bedside medicine.</p>
+    </div>
+    <div class="about-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-label">Institution</div>
+        <div class="sidebar-value">UTHSC Nashville / Ascension St. Thomas Hospital</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Fellowship Period</div>
+        <div class="sidebar-value">July 2024 – June 2027</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Board Certification</div>
+        <div class="sidebar-value">American Board of Internal Medicine (ABIM), Oct 2024</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Research Focus</div>
+        <div class="tag-list">
+          <span class="tag">Interventional Cardiology</span>
+          <span class="tag">Structural Heart Disease</span>
+          <span class="tag">AI in Medicine</span>
+          <span class="tag">Health Disparities</span>
+          <span class="tag">TAVR / TEER</span>
+          <span class="tag">Radiation Safety</span>
+        </div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Languages</div>
+        <div class="sidebar-value">English · Gujarati · Hindi</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Location</div>
+        <div class="sidebar-value">Nashville, TN, USA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Education &amp; Training</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="tl-period">Jul 2024 — Jun 2027</div>
+      <div>
+        <div class="tl-title">ACGME Fellowship — Cardiovascular Diseases</div>
+        <div class="tl-institution">University of Tennessee Health Science Center – Nashville / Ascension St. Thomas Hospitals</div>
+        <div class="tl-location">Nashville, TN · Supervisor: Timir Paul, MD, PhD, MPH, FACC, FSCAI, FAHA</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-period">Jun 2021 — Jun 2024</div>
+      <div>
+        <div class="tl-title">ACGME Residency — Internal Medicine</div>
+        <div class="tl-institution">New York Medical College / Landmark Medical Center</div>
+        <div class="tl-location">Woonsocket, RI · Supervisor: Glenn Fort, MD, MPH, FACP, FIDSA</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-period">Aug 2014 — Feb 2020</div>
+      <div>
+        <div class="tl-title">Doctor of Medicine (MD / MBBS)</div>
+        <div class="tl-institution">B.J. Medical College and Civil Hospital</div>
+        <div class="tl-location">Ahmedabad, Gujarat, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH & PUBLICATIONS -->
+<section id="research">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Research &amp; Publications</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="pub-filter">
+    <button class="filter-btn active" onclick="filterPubs('all', this)">All</button>
+    <button class="filter-btn" onclick="filterPubs('first', this)">First Author</button>
+    <button class="filter-btn" onclick="filterPubs('lancet', this)">Lancet / High Impact</button>
+    <button class="filter-btn" onclick="filterPubs('jacc', this)">JACC</button>
+    <button class="filter-btn" onclick="filterPubs('gbd', this)">GBD Study</button>
+  </div>
+
+  <div class="pub-list" id="pub-list">
+
+    <div class="pub-item" data-cat="lancet gbd">
+      <div class="pub-year">2025</div>
+      <div>
+        <div class="pub-title">Global Burden of Disease Study 2023 — Burden of 375 diseases and injuries in 204 countries and territories <span class="pub-badge">Lancet</span></div>
+        <div class="pub-authors">GBD 2023 Collaborators incl. Patel NN et al.</div>
+        <div class="pub-journal">The Lancet, 2025</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="lancet gbd">
+      <div class="pub-year">2025</div>
+      <div>
+        <div class="pub-title">Global burden of 292 causes of death in 204 countries and territories, 1990–2023 <span class="pub-badge">Lancet</span></div>
+        <div class="pub-authors">GBD 2023 Causes of Death Collaborators incl. Patel NN</div>
+        <div class="pub-journal">The Lancet, 2025</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="lancet gbd">
+      <div class="pub-year">2025</div>
+      <div>
+        <div class="pub-title">Global age-sex-specific all-cause mortality and life expectancy estimates for 204 countries, 1950–2023 <span class="pub-badge">Lancet</span></div>
+        <div class="pub-authors">GBD 2023 Demographics Collaborators incl. Patel NN</div>
+        <div class="pub-journal">The Lancet, 2025</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="first">
+      <div class="pub-year">2025</div>
+      <div>
+        <div class="pub-title">Trends and Outcomes of Readmissions Following Post-Procedural Stroke in Patients Undergoing Transcatheter Edge-to-Edge Repair</div>
+        <div class="pub-authors">Patel N, Sattar Y, Bahar A, et al.</div>
+        <div class="pub-journal">Cureus, 2025 · doi:10.7759/cureus.78512</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="first jacc">
+      <div class="pub-year">2025</div>
+      <div>
+        <div class="pub-title">Causes of Rehospitalizations Among Patients with or without ICD Placement Following Revascularization After Surviving VF/VT Arrest</div>
+        <div class="pub-authors">Patel N, Odeleye V, Patel M, et al.</div>
+        <div class="pub-journal">Journal of the American College of Cardiology, 2025</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2025</div>
+      <div>
+        <div class="pub-title">Comparing Outcomes of Endovascular Intervention vs Bypass Surgery for Patients with Chronic/Critical Limb Ischemia</div>
+        <div class="pub-authors">Ramesh P, Zghouzi M, Bista R, Patel NN, et al.</div>
+        <div class="pub-journal">Cardiovascular Revascularization Medicine, 2025</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2025</div>
+      <div>
+        <div class="pub-title">Revascularization Strategies for Multivessel Disease in Acute Coronary Syndrome: Network Meta-Analysis</div>
+        <div class="pub-authors">Harmouch KM, Hamza M, Kumar N, Wajid Z, Patel N, et al.</div>
+        <div class="pub-journal">Journal of the Society for Cardiovascular Angiography &amp; Interventions, 2025</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2024</div>
+      <div>
+        <div class="pub-title">Impact of Inpatient PCI Volume on 30-Day Readmissions After Acute Myocardial Infarction-Cardiogenic Shock</div>
+        <div class="pub-authors">Bansal K, Gupta M, Garg M, Patel N, Truesdell AG, Basir MB, et al.</div>
+        <div class="pub-journal">JACC: Heart Failure, 2024</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2024</div>
+      <div>
+        <div class="pub-title">Impact of Social Vulnerability on Cardiac Arrest Mortality in the United States, 2016–2020</div>
+        <div class="pub-authors">Gonuguntla K, Chobufo MD, Shaik A, Patel N, et al.</div>
+        <div class="pub-journal">Journal of the American Heart Association, 2024</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2024</div>
+      <div>
+        <div class="pub-title">Impact of Gender-Affirming Hormonal Therapy on Cardiovascular Risk Factors in Transgender Health: An Updated Meta-Analysis</div>
+        <div class="pub-authors">Rahman S, Manasrah N, Kumar N, Patel N, et al.</div>
+        <div class="pub-journal">JACC Advances, 2024</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2024</div>
+      <div>
+        <div class="pub-title">Temporal Trends of Infant Mortality Secondary to Congenital Heart Disease: National CDC Cohort Analysis (1999–2020)</div>
+        <div class="pub-authors">Chobufo M, Ali S, Taha A, Duhan S, Patel N, et al.</div>
+        <div class="pub-journal">Birth Defects Research, 2024</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2024</div>
+      <div>
+        <div class="pub-title">Impact of Heart Failure on COVID-19 Patients: An Insight from Nationwide Inpatient Sample</div>
+        <div class="pub-authors">Manasrah N, Duhan S, Ali S, Atti L, Patel NN, et al.</div>
+        <div class="pub-journal">The American Journal of the Medical Sciences, 2024</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="first">
+      <div class="pub-year">2023</div>
+      <div>
+        <div class="pub-title">Imatinib-Induced Pleuro-Pericardial Effusion and Atrial Fibrillation: An Unusual Side Effect Following Treatment of a Rare Gastrointestinal Tumor</div>
+        <div class="pub-authors">Patel NN, Jhaveri S, Hassen G, Avanthika C, Siddiq S</div>
+        <div class="pub-journal">Cureus, 2023</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="first">
+      <div class="pub-year">2023</div>
+      <div>
+        <div class="pub-title">A Sniff Away From Death: A Rare Case of Cocaine-Induced Triple Vessel Coronary Artery Disease in a 41-Year-Old Male Patient</div>
+        <div class="pub-authors">Patel NN, Bhanushali KB, Asnani HK</div>
+        <div class="pub-journal">Cureus, 2023</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="first jacc">
+      <div class="pub-year">2023</div>
+      <div>
+        <div class="pub-title">Impact of Obesity on Readmissions and Outcomes After Mitraclip Procedure</div>
+        <div class="pub-authors">Patel NN, Titus A, Aziz S, et al.</div>
+        <div class="pub-journal">Journal of the American College of Cardiology, 2023</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="first">
+      <div class="pub-year">2023</div>
+      <div>
+        <div class="pub-title">Genotype vs Conventional Guided P2Y12 Inhibitor in Post-PCI Patients: A Meta-Analysis and Systematic Review</div>
+        <div class="pub-authors">Patel NN, Hamza M, Sattar Y, et al.</div>
+        <div class="pub-journal">Journal of the Society for Cardiovascular Angiography &amp; Interventions, 2023</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2023</div>
+      <div>
+        <div class="pub-title">Predictors and Outcomes of Sudden Cardiac Arrest in Heart Failure with Preserved Ejection Fraction</div>
+        <div class="pub-authors">Garg M, Gupta M, Patel NN, Bansal K, Lam PH, Sheikh FH</div>
+        <div class="pub-journal">The American Journal of Cardiology, 2023</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2023</div>
+      <div>
+        <div class="pub-title">A Systematic Review and Meta-Analysis of Prevalence and Outcomes of Cardiac Metastasis of Neuroendocrine Malignancies</div>
+        <div class="pub-authors">Hamza M, Manasrah N, Patel N, Sattar Y, Patel B</div>
+        <div class="pub-journal">The American Journal of Cardiology, 2023</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2023</div>
+      <div>
+        <div class="pub-title">In-Hospital Outcomes of COVID-19 Associated Myocarditis (from a Nationwide Inpatient Sample Database Study)</div>
+        <div class="pub-authors">Sattar Y, Sandhyavenu H, Patel N, et al.</div>
+        <div class="pub-journal">The American Journal of Cardiology, 2023</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="">
+      <div class="pub-year">2023</div>
+      <div>
+        <div class="pub-title">Meta-Analysis of Efficacy and Safety of Intravenous Iron in Patients with Iron Deficiency and Heart Failure with Reduced Ejection Fraction</div>
+        <div class="pub-authors">Hamza M, Sattar Y, Manasrah N, Patel N, et al.</div>
+        <div class="pub-journal">The American Journal of Cardiology, 2023</div>
+      </div>
+    </div>
+
+    <div class="pub-item" data-cat="first">
+      <div class="pub-year">2018</div>
+      <div>
+        <div class="pub-title">An Unusual Case of Rheumatoid Arthritis with Hypothyroidism Presenting with Inflammatory Myopathy (Polymyositis)</div>
+        <div class="pub-authors">Patel N</div>
+        <div class="pub-journal">Indian Journal of Medical Sciences, 2018</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:3rem; text-align:center;">
+    <a href="https://scholar.google.com/citations?user=uZwVRtgAAAAJ&hl=en" target="_blank" class="btn btn-outline">View Full List on Google Scholar →</a>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Awards &amp; Recognition</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="awards-grid">
+    <div class="award-item">
+      <div class="award-title">National Winner — ACC Heart Tank, Cardiovascular Investigator – Interventional Cardiology</div>
+      <div class="award-org">American College of Cardiology, 2025</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Top 3 National Finalist — ACC Heart Tank, Cardiovascular Investigator</div>
+      <div class="award-org">American College of Cardiology</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Invited Academic Speaker — Heart World Conference (HWC 2026)</div>
+      <div class="award-org">Dubai, UAE</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Elected Delegate — Tennessee Medical Association House of Delegates</div>
+      <div class="award-org">Tennessee Medical Association, 2025–2026</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Second Place — Poster Competition, ACC Tennessee Annual Meeting</div>
+      <div class="award-org">American College of Cardiology, 2024</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Third Place — MIT Grand Hack 2023 (Early Cancer Detection Track)</div>
+      <div class="award-org">Massachusetts Institute of Technology, 2023</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Reviewer of the Month</div>
+      <div class="award-org">Cardiovascular Diagnosis and Therapy Journal, April 2025</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Cureus Laureate</div>
+      <div class="award-org">Cureus Journal of Medical Science</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Second Place — Yale CBIT Healthcare Hackathon 2022</div>
+      <div class="award-org">Yale Center for Biomedical Innovation and Technology</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">First &amp; Second Prizes — Poster Competition, WV ACC Chapter</div>
+      <div class="award-org">West Virginia Chapter, American College of Cardiology</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Program Director's Recognition Award — 100% CHF QI Post-Discharge Follow-Up</div>
+      <div class="award-org">New York Medical College / Landmark Medical Center</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">University of Tennessee Travel Award</div>
+      <div class="award-org">UTHSC / ACC National Conference</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Dr. P.C. Shah Gold Medal — Highest Score in Anatomy</div>
+      <div class="award-org">Gujarat University Affiliated Medical Schools, 2016</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">Central Sector Scholarship</div>
+      <div class="award-org">Ministry of Health &amp; Family Welfare, Government of India</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">High School Valedictorian &amp; Highest HSC Merit Rank in Surat City</div>
+      <div class="award-org">Smt V.D. Desai (Vadiwala) High School, 2014</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">4th Rank — Gujarat State Medical School Applicants (&gt;50,000 applicants)</div>
+      <div class="award-org">Gujarat State, 2014</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">National Cyber Olympiad — State Gold Medal</div>
+      <div class="award-org">2012</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">School Gold Medal — National Science Olympiad &amp; IMO</div>
+      <div class="award-org">2010–2013</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIETIES & MEMBERSHIPS -->
+<section id="societies">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Professional Societies</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="society-list">
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">American College of Cardiology</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">American Heart Association</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">European Society of Cardiology</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">Society of Cardiovascular Angiography &amp; Interventions</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">Heart Rhythm Society</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">American Society of Echocardiography</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">American Society of Preventive Cardiology</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">Cardiovascular Research Foundation</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">Heart Failure Society of America</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">Tennessee Medical Association</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">American Medical Association</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">American College of Physicians</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">Society of Hospital Medicine</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">Indian Medical Association</div></div>
+    <div class="society-item"><div class="society-dot"></div><div class="society-name">Gujarat Medical Council</div></div>
+  </div>
+</section>
+
+<!-- MEDIA & PRESS -->
+<section id="media">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Media &amp; Press</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="media-grid">
+    <a class="media-card" href="https://www.acc.org/Education-and-Meetings/Meetings/Meeting-Items/2025/07/01/Webinar-Heart-Tank-Interventional-Cardiology" target="_blank">
+      <div class="media-type">ACC · Heart Tank 2025</div>
+      <div class="media-title">National Winner — Heart Tank for the Cardiovascular Investigator: Interventional Cardiology</div>
+      <div class="media-source">American College of Cardiology</div>
+    </a>
+    <a class="media-card" href="https://www.cardionerds.com/426-case-report-a-ruptured-saccular-aortic-aneurysm-into-the-right-ventricle-university-of-tennessee-nashville/" target="_blank">
+      <div class="media-type">Podcast · Cardionerds</div>
+      <div class="media-title">A Ruptured Saccular Aortic Aneurysm into the Right Ventricle — University of Tennessee, Nashville</div>
+      <div class="media-source">Cardionerds Podcast</div>
+    </a>
+    <a class="media-card" href="https://youtu.be/YvjEfLMvYo0?si=yBUJX2mu2znFM-dU" target="_blank">
+      <div class="media-type">Video · ACC FITs on The Go</div>
+      <div class="media-title">Dr. Antonius Büscher &amp; Dr. Neel Patel on AI-Based ECG for Risk Stratification for Revascularization</div>
+      <div class="media-source">American College of Cardiology</div>
+    </a>
+    <a class="media-card" href="https://cdt.amegroups.org/post/view/reviewer-of-the-month-2025" target="_blank">
+      <div class="media-type">Recognition · Journal</div>
+      <div class="media-title">Reviewer of the Month — April 2025</div>
+      <div class="media-source">Cardiovascular Diagnosis and Therapy Journal</div>
+    </a>
+    <a class="media-card" href="https://www.medpagetoday.com/cardiology/prevention/111886" target="_blank">
+      <div class="media-type">Press · MedPage Today</div>
+      <div class="media-title">Defibrillator Positioning; PFA for PVC Ablation; Recent Developments in Cardiovascular Medicine</div>
+      <div class="media-source">MedPage Today, Sep 2024</div>
+    </a>
+    <a class="media-card" href="https://www.thecardiologyadvisor.com/news/poor-clinical-outcomes-reported-in-patients-with-covid-19-and-myocarditis/" target="_blank">
+      <div class="media-type">Press · Cardiology Advisor</div>
+      <div class="media-title">Poor Clinical Outcomes Reported in Patients with COVID-19 and Myocarditis</div>
+      <div class="media-source">The Cardiology Advisor, Mar 2023</div>
+    </a>
+    <a class="media-card" href="https://www.theglobeandmail.com/investing/markets/markets-news/GetNews/35473124/smart-smooth-and-sometimes-dangerously-wrong-ais-hidden-risks-in-medicine/" target="_blank">
+      <div class="media-type">Press · Globe and Mail</div>
+      <div class="media-title">Smart, Smooth, and Sometimes Dangerously Wrong: AI's Hidden Risks in Medicine</div>
+      <div class="media-source">The Globe and Mail</div>
+    </a>
+    <a class="media-card" href="https://www.cureus.com/collections/125#!/" target="_blank">
+      <div class="media-type">Guest Editor · Cureus</div>
+      <div class="media-title">"Digital Frontiers in Cardiovascular Care: AI, Big Data, and Beyond" — Cureus Collection</div>
+      <div class="media-source">Cureus Journal of Medical Sciences</div>
+    </a>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-item">
+      <div class="cert-name">American Board of Internal Medicine (ABIM)</div>
+      <div class="cert-date">October 2024</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">Advanced Cardiac Life Support (ACLS)</div>
+      <div class="cert-date">June 2024</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">Basic Life Support (BLS)</div>
+      <div class="cert-date">June 2024</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">CITI Program — All Researchers</div>
+      <div class="cert-date">June 2024</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">ECFMG Certification</div>
+      <div class="cert-date">October 2020</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">HIPAA Certification</div>
+      <div class="cert-date">June 2021</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">Introduction to Global Burden of Disease Study</div>
+      <div class="cert-date">June 2024</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">COVID-19 Contact Tracing — Johns Hopkins University</div>
+      <div class="cert-date">June 2020</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">Occupational English Test (OET)</div>
+      <div class="cert-date">October 2020</div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER / LEADERSHIP -->
+<section id="leadership">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Leadership &amp; Volunteer Work</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="vol-grid">
+    <div class="vol-item">
+      <div class="vol-role">Hackathon Mentor</div>
+      <div class="vol-org">MIT Hacking Medicine Grand Hack 2025 · Massachusetts Institute of Technology</div>
+      <div class="vol-year">Mar 2025</div>
+    </div>
+    <div class="vol-item">
+      <div class="vol-role">FIT Representative — ACC Annual Scientific Session 2025</div>
+      <div class="vol-org">Interviewer for Late-Breaking Trials · American College of Cardiology, Chicago, IL</div>
+      <div class="vol-year">Mar 2025</div>
+    </div>
+    <div class="vol-item">
+      <div class="vol-role">ACC Tennessee Advocacy Day on the Capitol Hill</div>
+      <div class="vol-org">Fellow Representative · American College of Cardiology / AHA, Nashville, TN</div>
+      <div class="vol-year">Mar 2025</div>
+    </div>
+    <div class="vol-item">
+      <div class="vol-role">Medical Advisor</div>
+      <div class="vol-org">TherAlign Health (theralignhealth.com)</div>
+      <div class="vol-year">Sep 2025 – Present</div>
+    </div>
+    <div class="vol-item">
+      <div class="vol-role">Medical Advisor</div>
+      <div class="vol-org">Footbit (footbit.life)</div>
+      <div class="vol-year">May 2025 – Present</div>
+    </div>
+    <div class="vol-item">
+      <div class="vol-role">Senior Collaborator — Global Burden of Disease Study</div>
+      <div class="vol-org">Institute of Health Metrics and Evaluation (IHME) · University of Washington</div>
+      <div class="vol-year">Sep 2024 – Present</div>
+    </div>
+    <div class="vol-item">
+      <div class="vol-role">Yale CBIT Healthcare Hackathon — VRelief (AR/VR Pediatric Pain)</div>
+      <div class="vol-org">Yale Center for Biomedical Innovation and Technology</div>
+      <div class="vol-year">Jan 2024</div>
+    </div>
+    <div class="vol-item">
+      <div class="vol-role">MIT Hacking Medicine Grand Hack 2023 — 3rd Place Winner</div>
+      <div class="vol-org">ClipCancer: Large-Scale Genetic Cancer Screening · MIT, Boston, MA</div>
+      <div class="vol-year">Apr 2023</div>
+    </div>
+    <div class="vol-item">
+      <div class="vol-role">COVID-19 Contact Tracing Specialist</div>
+      <div class="vol-org">Larkin Community Hospital · South Miami, FL</div>
+      <div class="vol-year">Jun–Jul 2020</div>
+    </div>
+    <div class="vol-item">
+      <div class="vol-role">Kerala Floods Relief Volunteer</div>
+      <div class="vol-org">Indian Red Cross Society, Surat, India</div>
+      <div class="vol-year">Aug 2018</div>
+    </div>
+  </div>
+</section>
+
+<!-- TWITTER FEED -->
+<section id="twitter">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2 class="section-title">Latest from X</h2>
+    <div class="section-line"></div>
+  </div>
+  <div style="display:flex; flex-direction:column; align-items:center; gap:1.5rem;">
+    <p style="font-size:0.85rem; color:var(--muted); letter-spacing:0.05em;">Follow <a href="https://twitter.com/NPatelMD" target="_blank" style="color:var(--gold); text-decoration:none; font-weight:500;">@NPatelMD</a> for updates on cardiology, research, AI in medicine, and more.</p>
+    <div style="width:100%; max-width:600px; border:1px solid var(--border); min-height:400px; background:var(--cream);">
+      <a class="twitter-timeline"
+         data-height="600"
+         data-theme="light"
+         data-chrome="noheader nofooter noborders transparent"
+         data-tweet-limit="5"
+         href="https://twitter.com/NPatelMD">
+        Loading posts from @NPatelMD…
+      </a>
+    </div>
+    <a href="https://twitter.com/NPatelMD" target="_blank" class="btn btn-outline">View All Posts on X →</a>
+  </div>
+</section>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--ink); color: var(--paper);">
+  <div class="section-header" style="border: none;">
+    <span class="section-num" style="color: var(--gold);">09</span>
+    <h2 class="section-title" style="color: var(--paper);">Contact</h2>
+    <div class="section-line" style="background: rgba(255,255,255,0.1);"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-left">
+      <p class="contact-intro" style="color: rgba(245,242,236,0.85);">
+        Open to research collaborations, academic invitations, speaking engagements, and innovation partnerships.
+      </p>
+      <div class="contact-item">
+        <div class="contact-icon" style="border-color: rgba(255,255,255,0.15);">✉</div>
+        <div class="contact-details">
+          <strong style="color: rgba(245,242,236,0.45);">Personal Email</strong>
+          <a href="mailto:neelnavinkumarpatel@gmail.com" style="color: var(--paper);">neelnavinkumarpatel@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" style="border-color: rgba(255,255,255,0.15);">✉</div>
+        <div class="contact-details">
+          <strong style="color: rgba(245,242,236,0.45);">Institutional Email</strong>
+          <a href="mailto:npate114@uthsc.edu" style="color: var(--paper);">npate114@uthsc.edu</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" style="border-color: rgba(255,255,255,0.15);">⌂</div>
+        <div class="contact-details">
+          <strong style="color: rgba(245,242,236,0.45);">Mailing Address</strong>
+          <span style="color: var(--paper);">4220 Harding Pike, Nashville, TN 37205</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="profile-links">
+        <a class="profile-link" href="https://scholar.google.com/citations?user=uZwVRtgAAAAJ&hl=en" target="_blank" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: var(--paper);">
+          <span class="profile-link-name">Google Scholar</span>
+          <span class="profile-link-arrow">→</span>
+        </a>
+        <a class="profile-link" href="https://www.researchgate.net/profile/Neel-Patel-96" target="_blank" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: var(--paper);">
+          <span class="profile-link-name">ResearchGate</span>
+          <span class="profile-link-arrow">→</span>
+        </a>
+        <a class="profile-link" href="https://orcid.org/0000-0003-0738-998X" target="_blank" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: var(--paper);">
+          <span class="profile-link-name">ORCID: 0000-0003-0738-998X</span>
+          <span class="profile-link-arrow">→</span>
+        </a>
+        <a class="profile-link" href="https://www.linkedin.com/in/neel-navinkumar-patel-md/" target="_blank" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: var(--paper);">
+          <span class="profile-link-name">LinkedIn</span>
+          <span class="profile-link-arrow">→</span>
+        </a>
+        <a class="profile-link" href="https://www.webofscience.com/wos/author/record/Q-1457-2018" target="_blank" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: var(--paper);">
+          <span class="profile-link-name">Web of Science</span>
+          <span class="profile-link-arrow">→</span>
+        </a>
+        <a class="profile-link" href="https://www.doximity.com/pub/neel-patel-md-751c21bb" target="_blank" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: var(--paper);">
+          <span class="profile-link-name">Doximity</span>
+          <span class="profile-link-arrow">→</span>
+        </a>
+        <a class="profile-link" href="https://twitter.com/NPatelMD" target="_blank" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: var(--paper);">
+          <span class="profile-link-name">Twitter / X: @NPatelMD</span>
+          <span class="profile-link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Neel N. Patel, MD · All Rights Reserved</span>
+  <span>NPI: 1679140479 · ABIM ID: 547291 · Scopus: 57214100896</span>
+</footer>
+
+<script>
+  function filterPubs(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pub-item').forEach(item => {
+      if (cat === 'all') {
+        item.style.display = 'grid';
+      } else {
+        const cats = (item.dataset.cat || '').split(' ');
+        item.style.display = cats.includes(cat) ? 'grid' : 'none';
+      }
+    });
+  }
+
+  // Smooth scroll offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 72, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
