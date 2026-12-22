@@ -295,6 +295,53 @@ TESTS = [
 ]
 ADDRESS = f"<address>{HOSPITAL}<br>{STREET}<br>{CITY}, {STATE} {ZIP}</address>"
 
+# ---------- drawings of heart tests ----------
+def _pt(cx, cy, rad, deg):
+    a = math.radians(deg)
+    return f"{cx + rad*math.cos(a):.1f} {cy + rad*math.sin(a):.1f}"
+
+
+def _wave(beat, n, x0, y0):
+    """Repeat one beat (list of dx, y) n times as a polyline."""
+    pts, x = [], x0
+    for _ in range(n):
+        for dx, y in beat:
+            x += dx
+            pts.append(f"{x:.1f},{y0 - y:.1f}")
+    return " ".join(pts)
+
+
+def art(kind):
+    if kind == "echo":
+        arcs = "".join(f'<path d="M{_pt(100,12,d,125)}A{d} {d} 0 0 0 {_pt(100,12,d,55)}" class="f"/>' for d in (40, 75, 110, 145))
+        body = (f'<path d="M100 12L{_pt(100,12,174,125)}A174 174 0 0 0 {_pt(100,12,174,55)}Z" class="sector"/>{arcs}'
+                '<path class="l" d="M104 50C80 48 62 82 58 116C54 146 62 170 82 170C92 170 97 164 97 156C99 164 106 171 118 171C138 171 146 148 143 118C140 82 126 52 104 50Z"/>'
+                '<path class="l" d="M101 66C95 84 95 100 97 156"/>'
+                '<path class="r" d="M58 120L73 108M96 120L82 108M97 120L114 106M143 120L126 106"/>')
+    elif kind == "stress":
+        grid = "".join(f'<path class="f" d="M{x} 20V180M20 {x}H180"/>' for x in range(20, 181, 20))
+        beat = [(9, 0), (4, 6), (4, 0), (5, 0), (2, -5), (4, 52), (4, -16), (3, 0), (7, 2), (6, 13), (7, 0)]
+        body = grid + f'<polyline class="r" points="20,112 {_wave(beat, 3, 15, 112)} 180,112"/>'
+    elif kind == "nuclear":
+        cols = ["#ffd166", "#ffb347", "#f98b3c", "#e85d3f", "#c23b5c", "#8b3a86", "#c23b5c", "#e85d3f", "#f98b3c", "#ffb347", "#ffd166", "#ffe29a"]
+        segs = ""
+        for k, c in enumerate(cols):
+            a0, a1 = k * 30 - 90, k * 30 - 60
+            segs += f'<path d="M{_pt(100,100,40,a0)}A40 40 0 0 1 {_pt(100,100,40,a1)}L{_pt(100,100,72,a1)}A72 72 0 0 0 {_pt(100,100,72,a0)}Z" fill="{c}"/>'
+        body = f'<circle cx="100" cy="100" r="84" class="f"/><g filter="url(#soft)">{segs}</g><path class="f" d="M100 8V28M100 172V192M8 100H28M172 100H192"/>'
+    elif kind == "ct":
+        body = ('<path class="sector" d="M84 40C52 44 34 74 42 108C50 142 88 164 118 184C146 160 168 128 162 90C158 58 128 34 84 40Z"/>'
+                '<path class="r w4" d="M98 40C100 52 106 58 112 62"/><path class="r w3" d="M112 62C124 84 126 116 120 172"/>'
+                '<path class="r w3" d="M112 62C134 66 150 84 152 112"/><path class="r w3" d="M90 42C66 52 52 74 54 102C56 124 74 140 94 150"/>'
+                '<path class="r" d="M121 96C134 104 140 116 142 132M123 122C112 130 104 136 98 148M143 82C146 74 152 70 158 72M58 118C68 116 76 120 82 128M118 80C106 86 98 94 94 106"/>')
+    else:
+        beat = [(3, 0), (5, 62), (4, 74), (6, 40), (5, 8), (3, -16), (5, -10), (4, 6), (6, 14), (7, 6), (6, 2)]
+        p = _wave(beat, 3, 20, 122)
+        body = ('<path class="f" d="M20 122H182M20 42H182M20 82H182M20 162H182"/>'
+                f'<polygon class="fill" points="20,122 {p} 182,122"/><polyline class="l" points="20,122 {p} 182,122"/>')
+    return f'<svg class="art" viewBox="0 0 200 200" aria-hidden="true">{body}</svg>'
+
+
 # ---------- photographs ----------
 SIZES = json.loads((ROOT / "data/photos.json").read_text())
 
@@ -318,10 +365,11 @@ FINAL = ("finalists", "On stage at the Heart Tank Tournament of Champions. ACC.2
 JEOP = ("jeopardy", "With the winning team at the ACC Tennessee Chapter meeting, 2026.", "Dr. Patel, right, with two colleagues in front of the ACC Tennessee Chapter screen")
 ANGEL = ("angel", "With the Guardian Angel certificate. Ascension Saint Thomas, 2026.", "Dr. Patel in a white coat holding the Guardian Angel certificate with a colleague")
 
-TESTS_HOME = [("echocardiogram", "Echocardiography", "Heart ultrasound, from the chest and from the esophagus"),
-              ("exercise-and-nuclear-stress-tests", "Stress and nuclear testing", "Blood flow to the heart muscle at rest and under stress, with SPECT and PET"),
-              ("coronary-ct-angiogram", "Coronary CT", "The heart arteries in detail, without a catheter"),
-              ("vascular-ultrasound", "Vascular imaging", "Blood flow in the neck, belly, arms and legs")]
+TESTS_HOME = [("echo", "echocardiogram", "Echocardiography", "Heart ultrasound, from the chest and from the esophagus"),
+              ("stress", "exercise-and-nuclear-stress-tests", "Stress testing", "How the heart responds to exercise"),
+              ("nuclear", "exercise-and-nuclear-stress-tests", "Nuclear imaging", "Blood flow to the heart muscle, with SPECT and PET"),
+              ("ct", "coronary-ct-angiogram", "Coronary CT", "The heart arteries in detail, without a catheter"),
+              ("vascular", "vascular-ultrasound", "Vascular imaging", "Blood flow in the neck, belly, arms and legs")]
 
 
 MAIN = ["Google Scholar", "ResearchGate", "LinkedIn", "X"]
@@ -369,8 +417,8 @@ home = f"""
 {more("/patients/", "Conditions, tests and how to see Dr. Patel")}</div>
 </div></section>
 
-<section class="reads"><div class="wrap"><h2>Heart tests he performs and reads</h2>
-<ul>{"".join(f'<li><a href="/patients/#{a}"><strong>{t}</strong><span>{d}</span></a></li>' for a, t, d in TESTS_HOME)}</ul></div></section>
+<section class="reads"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></svg><div class="wrap"><h2>Heart tests he performs and reads</h2>
+<ul>{"".join(f'<li><a href="/patients/#{a}">{art(k)}<strong>{t}</strong><span>{d}</span></a></li>' for k, a, t, d in TESTS_HOME)}</ul></div></section>
 
 <section class="work"><div class="wrap">
 <header><h2>Research</h2><div><p class="big">He uses national data to learn who does well after heart disease and heart procedures, who does not, and why. He also studies how to make artificial intelligence safe for patients.</p>
