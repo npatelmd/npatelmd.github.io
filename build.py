@@ -3,6 +3,7 @@
 Edit data/publications.json and data/abstracts.json for papers; edit this file for everything else.
 """
 import html, json, math, pathlib, re
+import hashlib
 from collections import Counter
 
 SITE = "https://npatelmd.github.io"   # change to https://neelpatel.health once DNS points here
@@ -172,6 +173,11 @@ PERSON = {
 }
 
 
+def stamp(name):
+    """Address of a style or script file with a mark that changes whenever the file does, so browsers never mix old and new."""
+    return f"/assets/{name}?v={hashlib.sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:10]}"
+
+
 def page(path, title, desc, body, extra_ld=None, cls=""):
     url = SITE + path
     nav = "".join(f'<li><a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a></li>' for h, t in NAV)
@@ -205,7 +211,7 @@ def page(path, title, desc, body, extra_ld=None, cls=""):
 <link rel="preload" href="/assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#0d1b2e">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="{stamp("site.css")}">
 {lds}
 </head>
 <body class="{cls}">
@@ -224,7 +230,7 @@ def page(path, title, desc, body, extra_ld=None, cls=""):
 <p>This site gives general information. It is not medical advice, and it does not speak for any hospital or university.</p>
 <p class="fine">Last updated {UPDATED_TEXT}</p>
 </div></footer>
-<script src="/assets/site.js" defer></script>
+<script src="{stamp("site.js")}" defer></script>
 </body>
 </html>
 """
