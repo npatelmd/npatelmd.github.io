@@ -225,10 +225,11 @@ def page(path, title, desc, body, extra_ld=None, cls=""):
 {body}
 </main>
 <footer><div class="wrap">
-<p class="sig">Neel N. Patel, MD</p>
-{profile_links("social")}
-<p>This site gives general information. It is not medical advice, and it does not speak for any hospital or university.</p>
-<p class="fine">Last updated {UPDATED_TEXT}</p>
+<div><p class="sig">Neel N. Patel, MD</p><p>Cardiovascular medicine</p></div>
+<div><h2>Pages</h2><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
+<div><h2>Profiles</h2><ul>{"".join(f'<li>{ext(PURL[n], "X (Twitter)" if n == "X" else n)}</li>' for n in MAIN)}</ul></div>
+<div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{HOSPITAL}</li><li>{STREET}</li><li>{CITY}, {STATE} {ZIP}</li></ul></div>
+<p class="fine"><span>This site gives general information. It is not medical advice, and it does not speak for any hospital or university.</span> <span>Last updated {UPDATED_TEXT}</span></p>
 </div></footer>
 <script src="{stamp("site.js")}" defer></script>
 </body>
@@ -405,7 +406,7 @@ home = f"""
 <p class="acts"><a class="btn" href="/patients/">Patient care</a><a class="btn alt" href="/research/">Research</a></p>
 {profile_links("social")}
 </div>
-<picture><source srcset="/assets/portrait.webp" type="image/webp"><img src="/assets/portrait.jpg" width="960" height="1344" alt="Portrait of Dr. Neel Patel in a navy suit and blue tie" fetchpriority="high"></picture>
+<picture><source srcset="/assets/portrait.webp" type="image/webp"><img src="/assets/portrait.jpg" width="1200" height="1680" alt="Portrait of Dr. Neel Patel in a navy suit and blue tie" fetchpriority="high"></picture>
 </section>
 
 <section class="wrap" aria-label="At a glance"><dl class="facts">
@@ -428,7 +429,7 @@ home = f"""
 
 <section class="work"><div class="wrap">
 <header><h2>Research</h2><div><p class="big">He uses national data to learn who does well after heart disease and heart procedures, who does not, and why. He also studies how to make artificial intelligence safe for patients.</p>
-<p class="links2">{more("/research/", "Research").replace("p>", "span>").replace("<p", "<span")}{more("/publications/", f"All {npub} publications").replace("p>", "span>").replace("<p", "<span")}</p></div></header>
+<p class="links2">{more("/research/", "About his research").replace("p>", "span>").replace("<p", "<span")}{more("/publications/", f"All {npub} publications").replace("p>", "span>").replace("<p", "<span")}</p></div></header>
 <div class="papers">{study(*f1)}{study(*f2)}{study(*f3)}</div>
 </div></section>
 

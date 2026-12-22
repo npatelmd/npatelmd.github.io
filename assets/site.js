@@ -20,14 +20,18 @@
     });
   }
 
+  // Fine line under the header once the page moves
+  var top = d.querySelector('.top'), mark = function () { top.classList.toggle('stuck', scrollY > 8); };
+  addEventListener('scroll', mark, { passive: true }); mark();
+
   // Photographs open full size
   var dl = d.createElement('dialog');
   if (dl.showModal) {
-    dl.innerHTML = '<img alt=""><button type="button">Close</button>'; d.body.appendChild(dl);
+    dl.innerHTML = '<img alt=""><p></p><button type="button">Close</button>'; d.body.appendChild(dl);
     d.querySelectorAll('.zoom').forEach(function (a) {
       a.addEventListener('click', function (ev) {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
-        ev.preventDefault(); var im = dl.querySelector('img'); im.src = a.href; im.alt = a.querySelector('img').alt; dl.showModal();
+        ev.preventDefault(); var im = dl.querySelector('img'); im.src = a.href; im.alt = a.querySelector('img').alt; dl.querySelector('p').textContent = a.parentNode.querySelector('figcaption').textContent.replace(/([a-z])(ACC|Ascension|American)/, '$1. $2'); dl.showModal();
       });
     });
     dl.addEventListener('click', function () { dl.close(); });
