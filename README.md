@@ -16,11 +16,9 @@ To preview, run `python3 -m http.server` here and open http://localhost:8000.
 
 Edit the block marked "change these when your position changes" at the top of `build.py`: email, hospital, address, affiliation, and `TRAINING_NOTE`. Set `TRAINING_NOTE = ""` when fellowship ends. Then run `python3 build.py` and save a new CV PDF.
 
-## Use neelpatel.health
+## Web address
 
-1. At the domain registrar, add four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. Add a CNAME record for `www` pointing to `npatelmd.github.io`.
-2. In this repository, open Settings, Pages, enter `neelpatel.health` as the custom domain, and turn on Enforce HTTPS when it becomes available.
-3. Set `SITE = "https://neelpatel.health"` in `build.py`, run it, and push.
+The site is served at https://neelpatel.health. DNS is at Cloudflare: four A records for `neelpatel.health` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a CNAME for `www` pointing to `npatelmd.github.io`, all set to DNS only. The MX and TXT records there run email forwarding and must stay. The `CNAME` file here, written by `build.py` from `SITE`, tells GitHub Pages the address. npatelmd.github.io redirects to it.
 
 The typeface is Mona Sans, under the SIL Open Font License (`assets/fonts/LICENSE.txt`).
 
