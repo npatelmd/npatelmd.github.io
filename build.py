@@ -199,10 +199,12 @@ def page(path, title, desc, body, extra_ld=None, cls=""):
 <meta property="og:image:alt" content="Neel N. Patel, MD, cardiovascular medicine">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@NPatelMD">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0d1b2e">
 <link rel="stylesheet" href="/assets/site.css">
 {lds}
 </head>
@@ -217,10 +219,10 @@ def page(path, title, desc, body, extra_ld=None, cls=""):
 {body}
 </main>
 <footer><div class="wrap">
-<div><p><strong>Neel N. Patel, MD</strong><br>Cardiovascular medicine</p></div>
+<p class="sig">Neel N. Patel, MD</p>
 {profile_links("social")}
 <p>This site gives general information. It is not medical advice, and it does not speak for any hospital or university.</p>
-<p>Last updated {UPDATED_TEXT}</p>
+<p class="fine">Last updated {UPDATED_TEXT}</p>
 </div></footer>
 <script src="/assets/site.js" defer></script>
 </body>
@@ -293,66 +295,33 @@ TESTS = [
 ]
 ADDRESS = f"<address>{HOSPITAL}<br>{STREET}<br>{CITY}, {STATE} {ZIP}</address>"
 
-# ---------- drawings of heart tests ----------
-def _pt(cx, cy, rad, deg):
-    a = math.radians(deg)
-    return f"{cx + rad*math.cos(a):.1f} {cy + rad*math.sin(a):.1f}"
+# ---------- photographs ----------
+SIZES = json.loads((ROOT / "data/photos.json").read_text())
 
 
-def _wave(beat, n, x0, y0):
-    """Repeat one beat (list of dx, y) n times as a polyline."""
-    pts, x = [], x0
-    for _ in range(n):
-        for dx, y in beat:
-            x += dx
-            pts.append(f"{x:.1f},{y0 - y:.1f}")
-    return " ".join(pts)
+def fig(name, cap, alt, sizes="(max-width:48rem) 92vw, 45vw", title=""):
+    """A photograph, always shown whole. Row layouts use --ar so pictures in a row share one height."""
+    w, h = SIZES[name]
+    s = f"/assets/photos/{name}"
+    t = f"<strong>{title}</strong>" if title else ""
+    return (f'<figure style="--ar:{w/h:.4f}"><a class="zoom" href="{s}.webp"><img src="{s}.webp" srcset="{s}-s.webp 640w, {s}.webp {w}w" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="{alt}" loading="lazy"></a><figcaption>{t}{cap}</figcaption></figure>')
 
 
-def art(kind):
-    if kind == "echo":
-        arcs = "".join(f'<path d="M{_pt(100,12,d,125)}A{d} {d} 0 0 0 {_pt(100,12,d,55)}" class="f"/>' for d in (40, 75, 110, 145))
-        body = (f'<path d="M100 12L{_pt(100,12,174,125)}A174 174 0 0 0 {_pt(100,12,174,55)}Z" class="sector"/>{arcs}'
-                '<path class="l" d="M104 50C80 48 62 82 58 116C54 146 62 170 82 170C92 170 97 164 97 156C99 164 106 171 118 171C138 171 146 148 143 118C140 82 126 52 104 50Z"/>'
-                '<path class="l" d="M101 66C95 84 95 100 97 156"/>'
-                '<path class="r" d="M58 120L73 108M96 120L82 108M97 120L114 106M143 120L126 106"/>')
-    elif kind == "stress":
-        grid = "".join(f'<path class="f" d="M{x} 20V180M20 {x}H180"/>' for x in range(20, 181, 20))
-        beat = [(9, 0), (4, 6), (4, 0), (5, 0), (2, -5), (4, 52), (4, -16), (3, 0), (7, 2), (6, 13), (7, 0)]
-        body = grid + f'<polyline class="r" points="20,112 {_wave(beat, 3, 15, 112)} 180,112"/>'
-    elif kind == "nuclear":
-        cols = ["#ffd166", "#ffb347", "#f98b3c", "#e85d3f", "#c23b5c", "#8b3a86", "#c23b5c", "#e85d3f", "#f98b3c", "#ffb347", "#ffd166", "#ffe29a"]
-        segs = ""
-        for k, c in enumerate(cols):
-            a0, a1 = k * 30 - 90, k * 30 - 60
-            segs += f'<path d="M{_pt(100,100,40,a0)}A40 40 0 0 1 {_pt(100,100,40,a1)}L{_pt(100,100,72,a1)}A72 72 0 0 0 {_pt(100,100,72,a0)}Z" fill="{c}"/>'
-        body = f'<circle cx="100" cy="100" r="84" class="f"/><g filter="url(#soft)">{segs}</g><path class="f" d="M100 8V28M100 172V192M8 100H28M172 100H192"/>'
-    elif kind == "ct":
-        body = ('<path class="sector" d="M84 40C52 44 34 74 42 108C50 142 88 164 118 184C146 160 168 128 162 90C158 58 128 34 84 40Z"/>'
-                '<path class="r w4" d="M98 40C100 52 106 58 112 62"/><path class="r w3" d="M112 62C124 84 126 116 120 172"/>'
-                '<path class="r w3" d="M112 62C134 66 150 84 152 112"/><path class="r w3" d="M90 42C66 52 52 74 54 102C56 124 74 140 94 150"/>'
-                '<path class="r" d="M121 96C134 104 140 116 142 132M123 122C112 130 104 136 98 148M143 82C146 74 152 70 158 72M58 118C68 116 76 120 82 128M118 80C106 86 98 94 94 106"/>')
-    else:
-        beat = [(3, 0), (5, 62), (4, 74), (6, 40), (5, 8), (3, -16), (5, -10), (4, 6), (6, 14), (7, 6), (6, 2)]
-        p = _wave(beat, 3, 20, 122)
-        body = ('<path class="f" d="M20 122H182M20 42H182M20 82H182M20 162H182"/>'
-                f'<polygon class="fill" points="20,122 {p} 182,122"/><polyline class="l" points="20,122 {p} 182,122"/>')
-    return f'<svg class="art" viewBox="0 0 200 200" aria-hidden="true">{body}</svg>'
+def row(*figs): return '<div class="photos">' + "".join(figs) + "</div>"
 
 
-STUDIES_READ = [("echo", "echocardiogram", "Echocardiography", "Heart ultrasound, from the chest and from the esophagus"),
-                ("stress", "exercise-and-nuclear-stress-tests", "Stress testing", "How the heart responds to exercise"),
-                ("nuclear", "exercise-and-nuclear-stress-tests", "Nuclear imaging", "Blood flow to the heart muscle, SPECT and PET"),
-                ("ct", "coronary-ct-angiogram", "Coronary CT", "The heart arteries in detail, without a catheter"),
-                ("vascular", "vascular-ultrasound", "Vascular imaging", "Blood flow in the neck, belly, arms and legs")]
+CATH = ("cathlab", "In the cardiac catheterization lab.", "Dr. Patel in a sterile gown, mask and cap in the catheterization lab, beside a colleague")
+STAGE = ("stage", "Presenting RAD-SAFE at the Heart Tank Tournament of Champions. ACC.26, New Orleans, March 2026.", "Dr. Patel at the podium at ACC.26 with the RAD-SAFE title slide on the screen behind him")
+TCT = ("tct", "Presenting on frailty in surgical aortic valve replacement. TCT 2022, Boston.", "Dr. Patel presenting at a research station at the TCT 2022 conference")
+FINAL = ("finalists", "On stage at the Heart Tank Tournament of Champions. ACC.26, New Orleans.", "Heart Tank participants, Dr. Patel among them, on stage at ACC.26")
+JEOP = ("jeopardy", "With the winning team at the ACC Tennessee Chapter meeting, 2026.", "Dr. Patel, right, with two colleagues in front of the ACC Tennessee Chapter screen")
+ANGEL = ("angel", "With the Guardian Angel certificate. Ascension Saint Thomas, 2026.", "Dr. Patel in a white coat holding the Guardian Angel certificate with a colleague")
 
-
-def rings():
-    """The 17-segment bull's-eye used to read heart scans, as line art."""
-    c = 400
-    out = "".join(f'<circle cx="{c}" cy="{c}" r="{q}"/>' for q in (310, 395))
-    out += "".join(f'<path d="M{_pt(c,c,310,a)}L{_pt(c,c,395,a)}"/>' for a in range(0, 360, 30))
-    return f'<svg class="rings" viewBox="0 0 800 800" aria-hidden="true">{out}</svg>'
+TESTS_HOME = [("echocardiogram", "Echocardiography", "Heart ultrasound, from the chest and from the esophagus"),
+              ("exercise-and-nuclear-stress-tests", "Stress and nuclear testing", "Blood flow to the heart muscle at rest and under stress, with SPECT and PET"),
+              ("coronary-ct-angiogram", "Coronary CT", "The heart arteries in detail, without a catheter"),
+              ("vascular-ultrasound", "Vascular imaging", "Blood flow in the neck, belly, arms and legs")]
 
 
 MAIN = ["Google Scholar", "ResearchGate", "LinkedIn", "X"]
@@ -368,9 +337,14 @@ def more(href, text): return f'<p class="more"><a href="{href}">{text}</a></p>'
 
 # ---------- home ----------
 f1, f2, f3 = STUDIES[0], STUDIES[1], STUDIES[3]
+
+
+def talk(kind, when, url, t, d):
+    return f'<li><a href="{url}" rel="noopener"><span class="kind">{kind}</span><strong>{t}</strong><span class="what">{d}</span><span class="when">{when}</span></a></li>'
+
+
 home = f"""
-<section class="hero"><div class="wrap">
-{rings()}
+<section class="hero">
 <div class="who">
 <h1>Neel N. Patel, MD</h1>
 <p class="lede">Physician in cardiovascular medicine, clinical researcher and teacher.</p>
@@ -378,60 +352,65 @@ home = f"""
 {profile_links("social")}
 </div>
 <picture><source srcset="/assets/portrait.webp" type="image/webp"><img src="/assets/portrait.jpg" width="960" height="1344" alt="Portrait of Dr. Neel Patel in a navy suit and blue tie" fetchpriority="high"></picture>
-</div></section>
+</section>
 
-<section class="wrap facts" aria-label="At a glance"><dl>
+<section class="wrap" aria-label="At a glance"><dl class="facts">
 <div><dt>Board certified</dt><dd>Internal medicine, American Board of Internal Medicine</dd></div>
 <div><dt>Imaging board exams passed</dt><dd>Adult echocardiography and nuclear cardiology</dd></div>
 <div><dt>Editorial role</dt><dd>Associate Editor, <i>European Heart Journal Open</i>, 2027 to 2029</dd></div>
 <div><dt>Languages</dt><dd>English, Gujarati and Hindi</dd></div>
 </dl></section>
 
-<section class="wrap care">
-<div class="intro"><h2>Patient care</h2>
-<p class="big">He cares for people with heart and blood vessel disease in the hospital, the cardiac intensive care unit and the clinic, from prevention through treatment.</p>
+<section class="care"><div class="wrap">
+{fig(*CATH, sizes="(max-width:60rem) 92vw, 38vw")}
+<div><h2>Patient care</h2>
+<p class="big">Dr. Patel cares for people with heart and blood vessel disease in the hospital, the cardiac intensive care unit and the clinic, from prevention through treatment.</p>
+<ul>{"".join(f'<li><a href="/patients/#{i}">{t}</a></li>' for i, t, _ in CONDITIONS)}</ul>
 {more("/patients/", "Conditions, tests and how to see Dr. Patel")}</div>
-<ul class="run">{"".join(f'<li><a href="/patients/#{i}">{t}</a></li>' for i, t, _ in CONDITIONS)}</ul>
-</section>
+</div></section>
 
-<section class="reads"><svg width="0" height="0" aria-hidden="true"><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></svg>
-<div class="wrap"><h2>Heart tests he performs and reads</h2>
-<ul>{"".join(f'<li><a href="/patients/#{a}">{art(k)}<strong>{t}</strong><span>{d}</span></a></li>' for k, a, t, d in STUDIES_READ)}</ul></div></section>
+<section class="reads"><div class="wrap"><h2>Heart tests he performs and reads</h2>
+<ul>{"".join(f'<li><a href="/patients/#{a}"><strong>{t}</strong><span>{d}</span></a></li>' for a, t, d in TESTS_HOME)}</ul></div></section>
 
-<section class="wrap work">
-<div class="intro"><h2>Research</h2>
-<p class="big">He uses national data to learn who does well after heart disease and heart procedures, who does not, and why. He also studies how to make artificial intelligence safe for patients.</p>
-<p>{npub} journal articles. Current citation counts are on {ext(PURL["Google Scholar"], "Google Scholar")}.</p>
-{more("/research/", "Studies, editorials and collaboration")}{more("/publications/", "All publications")}</div>
-<div class="papers">{study(*f1).replace('class="study"', 'class="study lead"')}{study(*f2)}{study(*f3)}</div>
-</section>
+<section class="work"><div class="wrap">
+<header><h2>Research</h2><div><p class="big">He uses national data to learn who does well after heart disease and heart procedures, who does not, and why. He also studies how to make artificial intelligence safe for patients.</p>
+<p class="links2">{more("/research/", "Research").replace("p>", "span>").replace("<p", "<span")}{more("/publications/", f"All {npub} publications").replace("p>", "span>").replace("<p", "<span")}</p></div></header>
+<div class="papers">{study(*f1)}{study(*f2)}{study(*f3)}</div>
+</div></section>
 
-<section class="path"><div class="wrap"><h2>Training and experience</h2>
+<section class="stagebox"><div class="wrap">
+{fig(*STAGE, sizes="(max-width:60rem) 92vw, 60vw")}
+<div><h2>RAD-SAFE</h2>
+<p class="big">A low-cost, real-time radiation safety bundle for the cardiac catheterization lab. It won the American College of Cardiology's Heart Tank for interventional cardiology in December 2025.</p>
+{more("/research/#innovation", "About the project")}</div></div></section>
+
+<section class="media"><div class="wrap">
+<header><h2>Talks and media</h2>{more("/media/", "All talks, photographs and news")}</header>
+<ul>
+{talk("Video", "December 2025", "https://youtu.be/YvjEfLMvYo0", "Winning pitch at the ACC Heart Tank", "RAD-SAFE, a radiation safety bundle for the cath lab")}
+{talk("Podcast", "September 2025", "https://www.cardionerds.com/426-case-report-a-ruptured-saccular-aortic-aneurysm-into-the-right-ventricle-university-of-tennessee-nashville/", "CardioNerds episode 426", "An aortic aneurysm that ruptured into the right ventricle")}
+{talk("Video", "March 2025", "https://youtu.be/cJWLCds-bfU", "Reading the ECG with AI", "Interview with Dr. Antonius Büscher for the ACC")}
+</ul></div></section>
+
+<section class="honors"><div class="wrap">
+<header><h2>Recognition</h2>{more("/cv/#honors", "All honors and service")}</header>
+{row(fig(ANGEL[0], "Ascension Saint Thomas, 2026. Patients and their loved ones use this award to honor a caregiver.", ANGEL[2], title="Guardian Angel Award"),
+     fig(JEOP[0], "ACC Tennessee Chapter, 2026. Team member.", JEOP[2], title="Jeopardy champion"),
+     fig(FINAL[0], "American College of Cardiology. Winner in interventional cardiology, 2025, and finalist in the Tournament of Champions at ACC.26.", FINAL[2], title="Heart Tank for the Cardiovascular Investigator"))}
+</div></section>
+
+<section class="path"><div class="wrap">
+<header><h2>Training</h2>{more("/cv/", "Full CV and PDF")}</header>
 <ol>
 <li><span>2014 to 2020</span><strong>Medical school</strong>B.J. Medical College, Gujarat University, Ahmedabad</li>
 <li><span>2021 to 2024</span><strong>Internal medicine residency</strong>New York Medical College at Landmark Medical Center</li>
 <li><span>2024 to 2027</span><strong>Cardiovascular disease fellowship</strong>University of Tennessee Health Science Center, Nashville</li>
-</ol>
-{more("/cv/", "Full CV, with a PDF to download")}</div></section>
+</ol></div></section>
 
-<section class="wrap media">
-<div class="intro"><h2>Talks and media</h2>{more("/media/", "All talks, interviews and news")}</div>
-<ul>
-<li><a href="https://youtu.be/YvjEfLMvYo0" rel="noopener"><span class="kind play">Video</span><strong>Winning pitch at the ACC Heart Tank</strong><span>RAD-SAFE, a radiation safety bundle for the cath lab. December 2025</span></a></li>
-<li><a href="https://www.cardionerds.com/426-case-report-a-ruptured-saccular-aortic-aneurysm-into-the-right-ventricle-university-of-tennessee-nashville/" rel="noopener"><span class="kind wavef">Podcast</span><strong>CardioNerds episode 426</strong><span>An aortic aneurysm that ruptured into the right ventricle. September 2025</span></a></li>
-<li><a href="https://youtu.be/cJWLCds-bfU" rel="noopener"><span class="kind play">Video</span><strong>Reading the ECG with AI</strong><span>Interview with Dr. Antonius Büscher for the ACC. March 2025</span></a></li>
-</ul></section>
-
-<section class="wrap honors"><div class="intro"><h2>Recognition</h2>{more("/cv/#honors", "All honors and service")}</div>
-{rows([("2026", "Guardian Angel Award, Ascension Saint Thomas", "Nominated by patients and families."),
-       ("2026", "Champion, ACC Tennessee Chapter Jeopardy", "Team member."),
-       ("2025", "Winner, ACC Heart Tank for the Cardiovascular Investigator", "Interventional cardiology."),
-       ("2025", "Reviewer of the Month", "<i>Cardiovascular Diagnosis and Therapy</i>.")])}</section>
-
-<section class="wrap reach"><div class="intro"><h2>Contact</h2></div>
+<section class="reach"><div class="wrap"><h2>Contact</h2>
 <div><h3>Patients</h3>{ADDRESS}{more("/patients/#visit", "How to arrange a visit")}</div>
 <div><h3>Research, editorial and speaking</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a></p>{more("/contact/", "Contact details and all profiles")}</div>
-</section>
+</div></section>
 """
 page("/", "Neel N. Patel, MD | Cardiovascular Medicine",
      "Neel N. Patel, MD, is a physician in cardiovascular medicine. Conditions he cares for, heart tests and imaging, where he practices, training, research and contact.", home, cls="home")
@@ -439,14 +418,14 @@ page("/", "Neel N. Patel, MD | Cardiovascular Medicine",
 # ---------- patients ----------
 patients = head("Patient care", "Conditions Dr. Patel cares for, what heart tests involve, and how to see him.") + \
     '<div class="wrap"><p class="urgent"><strong>Chest pain, trouble breathing, fainting, or sudden weakness on one side?</strong> Call 911 now. Do not use this website or email for an emergency.</p></div>' + \
-    sec("about", "About Dr. Patel", f"""
+    sec("about", "About Dr. Patel", f"""<div class="beside"><div>
 <p>Dr. Patel is a physician in cardiovascular medicine and is board certified in internal medicine. He sees patients in the hospital, in the cardiac intensive care unit and in the cardiology clinic.</p>
 {f"<p>{TRAINING_NOTE}</p>" if TRAINING_NOTE else ""}
 <p>He speaks English, Gujarati and Hindi.</p>
-<p>He received the Guardian Angel Award at Ascension Saint Thomas in 2026. Patients and families nominate staff for exceptional care.</p>""") + \
+<p>He received the Guardian Angel Award at Ascension Saint Thomas in 2026. The program lets patients and their loved ones honor a caregiver who made a difference.</p></div>{fig("whitecoat", "", "Dr. Patel in a white coat", sizes="(max-width:48rem) 92vw, 26vw")}</div>""") + \
     sec("conditions", "Conditions", "".join(f'<h3 id="{i}">{t}</h3><p>{d}</p>' for i, t, d in CONDITIONS)) + \
     sec("tests", "Heart tests", '<div class="tests">' + "".join(f'<details id="{re.sub("[^a-z]+", "-", t.lower().split(" (")[0]).strip("-")}"><summary>{t}</summary><p>{d}</p></details>' for t, d in TESTS)
-        + "</div><p>These are general descriptions. Follow the instructions your own care team gives you, since they may differ.</p>") + \
+        + "</div><p>These are general descriptions. Follow the instructions your own care team gives you, since they may differ.</p>" + row(fig(*CATH), fig("procedure", "During a catheter procedure.", "Dr. Patel and a colleague in sterile gowns during a catheter procedure"), fig("apron", "In a lead apron, worn to block X-rays.", "Dr. Patel in a mask, cap and orange lead apron"))) + \
     sec("visit", "Seeing Dr. Patel", f"""
 <p>He practices at:</p>
 {ADDRESS}
@@ -493,7 +472,7 @@ research = head("Research", "Dr. Patel uses national hospital, mortality and spe
         ("Since September 2026", "Nurse and cardiology fellow communication on the teaching service", "Project lead. Quality improvement project at Ascension Saint Thomas Hospital West, with Timir K. Paul, MD."),
     ])) + \
     sec("innovation", "RAD-SAFE", "<p>RAD-SAFE is a proposal for a low-cost, real-time radiation safety bundle for the cardiac catheterization lab. It won the American College of Cardiology's Heart Tank competition for interventional cardiology in December 2025. Dr. Patel then presented it as a finalist in the Heart Tank Tournament of Champions at ACC.26 in New Orleans.</p><p>"
-        + ext("https://youtu.be/YvjEfLMvYo0", "Watch the Heart Tank session") + "</p>") + \
+        + ext("https://youtu.be/YvjEfLMvYo0", "Watch the Heart Tank session") + "</p>" + row(fig(*STAGE))) + \
     sec("editorials", "Editorials about this work", "<p>Editorials that journals published on papers Dr. Patel co-authored.</p><ul class='refs'>" + "".join(
         f'<li>{ext(doi(d), e(t))}<p>{c}</p><p class="on">On: {ext(pub_url(BY[on]), e(BY[on]["title"]))}</p></li>' for t, c, d, on in EDITORIALS) + "</ul>") + \
     sec("policy", "Public comments to the FDA", rows([
@@ -584,7 +563,8 @@ cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Physician in cardiovas
         ("2024 to 2027", "Fellowship, Cardiovascular Disease", "University of Tennessee Health Science Center, Nashville, and Ascension Saint Thomas Hospital. ACGME accredited, July 2024 to June 2027. Program director: Timir K. Paul, MD, PhD, MPH."),
         ("2021 to 2024", "Residency, Internal Medicine", "New York Medical College at Landmark Medical Center, Woonsocket, Rhode Island. ACGME accredited. Included an elective in cardiac electrophysiology at Rhode Island Hospital, Brown University."),
         ("2014 to 2020", "Medical degree (MBBS)", "B.J. Medical College and Civil Hospital, Gujarat University, Ahmedabad, India."),
-    ])) + \
+    ]) + row(fig("residency", "Completing internal medicine residency, 2024.", "Dr. Patel holding his framed residency certificate, with a woman beside him"),
+             fig("diploma", "Residency certificate, New York Medical College at Landmark Medical Center.", "Framed New York Medical College residency certificate for Neel Navinkumar Patel, M.D."))) + \
     sec("certs", "Certification", rows([
         ("December 2026", "Nuclear cardiology, examination passed", "Certification Board of Nuclear Cardiology (testamur)."),
         ("September 2026", "Adult echocardiography, examination passed", "National Board of Echocardiography, ASCeXAM (testamur)."),
@@ -592,7 +572,8 @@ cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Physician in cardiovas
         ("June 2026", "Advanced and basic cardiac life support", ""),
         ("October 2024", "Board certified, internal medicine", "American Board of Internal Medicine. " + ext("https://www.abim.org/verify-physician/", "Verify with ABIM") + "."),
         ("October 2020", "ECFMG certified", "Educational Commission for Foreign Medical Graduates. USMLE Steps 1, 2 CK and 3 completed."),
-    ])) + \
+    ]) + row(fig("abim-certificate", "American Board of Internal Medicine, 2024. Number removed.", "American Board of Internal Medicine certificate for Neel N Patel"),
+             fig("nbe-certificate", "National Board of Echocardiography, 2026. Number removed.", "National Board of Echocardiography certificate for Neel Patel"))) + \
     sec("clinical", "Clinical experience", """<p>Evaluates and manages patients on inpatient cardiology services, in the cardiac intensive care unit and in outpatient cardiology clinics. Training and experience in:</p>
 <ul><li>Transthoracic and transesophageal echocardiography</li><li>Exercise stress testing and nuclear perfusion imaging, SPECT and PET</li><li>Coronary CT angiography</li><li>Vascular ultrasound</li><li>Left and right heart catheterization and coronary angiography</li><li>Pericardiocentesis</li></ul>
 <p>Clinical interests: multimodality imaging, preventive cardiology and lipids, hypertrophic cardiomyopathy, cardiac amyloidosis, cardio-oncology.</p>
@@ -623,7 +604,7 @@ cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Physician in cardiovas
         ("Residency", "Program Director's Recognition Award", "For complete follow-up in a heart failure quality improvement project."),
         ("2016", "Dr. P.C. Shah Gold Medal", "Highest score in anatomy among medical schools affiliated with Gujarat University."),
         ("2014", "Ranked 4th of more than 50,000 applicants", "Gujarat State medical school merit list."),
-    ])) + \
+    ]) + row(fig("angel-certificate", "Guardian Angel certificate, March 2026. Donor's name removed.", "Ascension Saint Thomas Guardian Angel certificate for Dr. Neel Patel"), fig(*JEOP))) + \
     sec("leadership", "Leadership and service", rows([
         ("2026 to 2027", "Fellow, Michael R. Jaff Fellows Leadership Institute", "Society for Vascular Medicine, Cohort IV."),
         ("Since 2026", "Research Committee, World Youth Heart Federation", ""),
@@ -637,7 +618,8 @@ cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Physician in cardiovas
         ("2025", "Tennessee advocacy day at the state capitol", "Fellow representative, ACC and American Heart Association."),
         ("Since 2025", "Medical advisor, TherAlign Health", "Unpaid."),
         ("2022 to 2024", "Residency committees", "Quality and Patient Safety Council, Diversity and Inclusion Committee, research committee, and leader of the heart failure quality improvement project."),
-    ])) + \
+    ]) + row(fig("capitol", "Tennessee advocacy day at the state capitol, 2025.", "Dr. Patel with colleagues in front of the Tennessee state seal"),
+             fig("grandhack", "Mentor at the MIT Grand Hack, 2025.", "Dr. Patel in front of an MIT Hacking Medicine backdrop"))) + \
     sec("societies", "Memberships", "<p>American College of Cardiology, American College of Physicians, American Heart Association, American Medical Association, American Society of Echocardiography, American Society of Nuclear Cardiology, American Society for Preventive Cardiology, European Society of Cardiology, Heart Failure Society of America, Heart Rhythm Society, Society for Cardiovascular Angiography and Interventions, Society of Cardiovascular Computed Tomography, Tennessee Medical Association.</p>") + \
     sec("pubs", "Publications", f'<p>{npub} journal articles and {len(ABS)} published conference abstracts, cited more than 3,000 times (Google Scholar, December 2026). The complete list is at <a href="/publications/">{SITE.replace("https://", "")}/publications</a>.</p>') + \
     sec("lang", "Languages", "<p>English, Gujarati, Hindi.</p>") + print_list()
@@ -657,6 +639,11 @@ media = head("Talks and media", "Interviews, podcasts, panels and presentations.
         ("September 2025", ext("https://www.cardionerds.com/426-case-report-a-ruptured-saccular-aortic-aneurysm-into-the-right-ventricle-university-of-tennessee-nashville/", "CardioNerds episode 426"), "A ruptured aortic aneurysm into the right ventricle, with Drs. Victoria Odeleye, Jay Ramsay and Andrew Zurick. Also on " + ext("https://open.spotify.com/episode/7hGQTGB5iag3BHfwMJ2AVt", "Spotify") + "."),
         ("March 2025", ext("https://youtu.be/cJWLCds-bfU", "Reading the ECG with AI: interview with Dr. Antonius Büscher"), "Dr. Patel interviews the investigator for the ACC's FITs On The Go series at ACC.25 in Chicago. Video."),
     ])) + \
+    '<section class="wrap gallery" id="photographs"><h2>Photographs</h2>' + row(fig(*STAGE), fig(*FINAL)) + \
+    row(fig(*TCT), fig("panel", "Heart Tank Tournament of Champions, Engage Stage. ACC.26, New Orleans.", "Heart Tank participants and hosts on stage at ACC.26")) + \
+    row(fig("interview", "Interviewing Dr. Antonius Büscher for FITs On The Go. ACC.25, Chicago.", "A laptop screen showing Dr. Patel interviewing a guest, with a camera operator behind it"),
+        fig("acc75", "At an American College of Cardiology annual meeting.", "Dr. Patel in front of the ACC 75th anniversary sign"),
+        fig("grandhack", "Mentor at the MIT Grand Hack, 2025.", "Dr. Patel in front of an MIT Hacking Medicine backdrop")) + "</section>" + \
     sec("press", "In the press", rows([
         ("October 2026", ext("https://meditechtoday.com/ai-in-healthcare-expert-tips-for-patient-data-communication/", "AI in healthcare: expert tips for patient data communication"), "Meditech Today. Dr. Patel is one of the experts quoted."),
         ("September 2024", ext("https://www.medpagetoday.com/cardiology/prevention/111886", "Recent developments of interest in cardiovascular medicine"), "MedPage Today news roundup."),
@@ -672,7 +659,7 @@ media = head("Talks and media", "Interviews, podcasts, panels and presentations.
         ("October 2024", "2024 guideline on hypertrophic cardiomyopathy", "Guideline review, Ascension Saint Thomas Hospital, Nashville."),
         ("May 2024", "Endocarditis after transcatheter aortic valve replacement", "Co-author, oral abstract. SCAI Scientific Sessions, Long Beach."),
         ("March 2023", "Frailty and the Watchman device", "Co-author, oral abstract. ACC.23 with the World Congress of Cardiology, New Orleans."),
-        ("September 2022", "Frailty in surgical aortic valve replacement", "Co-author, oral abstract. TCT 2022, Boston."),
+        ("September 2022", "Frailty in surgical aortic valve replacement", "Presenter, oral abstract. TCT 2022, Boston."),
     ])) + \
     sec("speaking", "Speaking and interviews", '<p>For talks, panels or comment on cardiac imaging, outcomes research or AI in cardiology, <a href="/contact/">contact Dr. Patel</a>. A portrait is <a href="/assets/neel-patel.jpg" download>available to download</a>.</p>')
 page("/media/", "Talks and Media | Neel N. Patel, MD",
