@@ -1,0 +1,21 @@
+# Website of Neel N. Patel, MD
+
+A plain HTML site for GitHub Pages. The pages are already built, so Pages can serve this folder as it is.
+
+## Update it
+
+1. Papers: edit `data/publications.json` (newest first). Put `*` before the author who is Dr. Patel. Conference abstracts are in `data/abstracts.json`.
+2. Everything else (training, awards, talks, contact): edit the text in `build.py`. Change `UPDATED` and `UPDATED_TEXT` at the top.
+3. Run `python3 build.py`. It needs Python 3 and nothing else. Paper counts, the topic map, BibTeX, RIS and the sitemap update themselves.
+4. CV PDF: open `/cv/` in Chrome, print to PDF, and save it over `cv/Neel-N-Patel-MD-CV.pdf`.
+5. Commit and push.
+
+To preview, run `python3 -m http.server` here and open http://localhost:8000.
+
+## Use neelpatel.health
+
+1. At the domain registrar, add four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. Add a CNAME record for `www` pointing to `npatelmd.github.io`.
+2. In this repository, open Settings, Pages, enter `neelpatel.health` as the custom domain, and turn on Enforce HTTPS when it becomes available.
+3. Set `SITE = "https://neelpatel.health"` in `build.py`, run it, and push.
+
+The typeface is Mona Sans, under the SIL Open Font License (`assets/fonts/LICENSE.txt`).
