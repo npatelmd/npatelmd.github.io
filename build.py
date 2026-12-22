@@ -217,7 +217,8 @@ def page(path, title, desc, body, extra_ld=None, cls=""):
 {body}
 </main>
 <footer><div class="wrap">
-<p>Neel N. Patel, MD<br>Cardiovascular medicine</p>
+<div><p><strong>Neel N. Patel, MD</strong><br>Cardiovascular medicine</p></div>
+{profile_links("social")}
 <p>This site gives general information. It is not medical advice, and it does not speak for any hospital or university.</p>
 <p>Last updated {UPDATED_TEXT}</p>
 </div></footer>
@@ -237,7 +238,7 @@ def rows(items):
 
 
 def head(title, lede):
-    return f'<div class="wrap pagehead"><h1>{title}</h1><p class="lede">{lede}</p></div>'
+    return f'<div class="headband"><div class="wrap pagehead"><h1>{title}</h1><p class="lede">{lede}</p></div></div>'
 
 
 def sec(id_, title, body):
@@ -292,33 +293,148 @@ TESTS = [
 ]
 ADDRESS = f"<address>{HOSPITAL}<br>{STREET}<br>{CITY}, {STATE} {ZIP}</address>"
 
+# ---------- drawings of heart tests ----------
+def _pt(cx, cy, rad, deg):
+    a = math.radians(deg)
+    return f"{cx + rad*math.cos(a):.1f} {cy + rad*math.sin(a):.1f}"
+
+
+def _wave(beat, n, x0, y0):
+    """Repeat one beat (list of dx, y) n times as a polyline."""
+    pts, x = [], x0
+    for _ in range(n):
+        for dx, y in beat:
+            x += dx
+            pts.append(f"{x:.1f},{y0 - y:.1f}")
+    return " ".join(pts)
+
+
+def art(kind):
+    if kind == "echo":
+        arcs = "".join(f'<path d="M{_pt(100,12,d,125)}A{d} {d} 0 0 0 {_pt(100,12,d,55)}" class="f"/>' for d in (40, 75, 110, 145))
+        body = (f'<path d="M100 12L{_pt(100,12,174,125)}A174 174 0 0 0 {_pt(100,12,174,55)}Z" class="sector"/>{arcs}'
+                '<path class="l" d="M104 50C80 48 62 82 58 116C54 146 62 170 82 170C92 170 97 164 97 156C99 164 106 171 118 171C138 171 146 148 143 118C140 82 126 52 104 50Z"/>'
+                '<path class="l" d="M101 66C95 84 95 100 97 156"/>'
+                '<path class="r" d="M58 120L73 108M96 120L82 108M97 120L114 106M143 120L126 106"/>')
+    elif kind == "stress":
+        grid = "".join(f'<path class="f" d="M{x} 20V180M20 {x}H180"/>' for x in range(20, 181, 20))
+        beat = [(9, 0), (4, 6), (4, 0), (5, 0), (2, -5), (4, 52), (4, -16), (3, 0), (7, 2), (6, 13), (7, 0)]
+        body = grid + f'<polyline class="r" points="20,112 {_wave(beat, 3, 15, 112)} 180,112"/>'
+    elif kind == "nuclear":
+        cols = ["#ffd166", "#ffb347", "#f98b3c", "#e85d3f", "#c23b5c", "#8b3a86", "#c23b5c", "#e85d3f", "#f98b3c", "#ffb347", "#ffd166", "#ffe29a"]
+        segs = ""
+        for k, c in enumerate(cols):
+            a0, a1 = k * 30 - 90, k * 30 - 60
+            segs += f'<path d="M{_pt(100,100,40,a0)}A40 40 0 0 1 {_pt(100,100,40,a1)}L{_pt(100,100,72,a1)}A72 72 0 0 0 {_pt(100,100,72,a0)}Z" fill="{c}"/>'
+        body = f'<circle cx="100" cy="100" r="84" class="f"/><g filter="url(#soft)">{segs}</g><path class="f" d="M100 8V28M100 172V192M8 100H28M172 100H192"/>'
+    elif kind == "ct":
+        body = ('<path class="sector" d="M84 40C52 44 34 74 42 108C50 142 88 164 118 184C146 160 168 128 162 90C158 58 128 34 84 40Z"/>'
+                '<path class="r w4" d="M98 40C100 52 106 58 112 62"/><path class="r w3" d="M112 62C124 84 126 116 120 172"/>'
+                '<path class="r w3" d="M112 62C134 66 150 84 152 112"/><path class="r w3" d="M90 42C66 52 52 74 54 102C56 124 74 140 94 150"/>'
+                '<path class="r" d="M121 96C134 104 140 116 142 132M123 122C112 130 104 136 98 148M143 82C146 74 152 70 158 72M58 118C68 116 76 120 82 128M118 80C106 86 98 94 94 106"/>')
+    else:
+        beat = [(3, 0), (5, 62), (4, 74), (6, 40), (5, 8), (3, -16), (5, -10), (4, 6), (6, 14), (7, 6), (6, 2)]
+        p = _wave(beat, 3, 20, 122)
+        body = ('<path class="f" d="M20 122H182M20 42H182M20 82H182M20 162H182"/>'
+                f'<polygon class="fill" points="20,122 {p} 182,122"/><polyline class="l" points="20,122 {p} 182,122"/>')
+    return f'<svg class="art" viewBox="0 0 200 200" aria-hidden="true">{body}</svg>'
+
+
+STUDIES_READ = [("echo", "echocardiogram", "Echocardiography", "Heart ultrasound, from the chest and from the esophagus"),
+                ("stress", "exercise-and-nuclear-stress-tests", "Stress testing", "How the heart responds to exercise"),
+                ("nuclear", "exercise-and-nuclear-stress-tests", "Nuclear imaging", "Blood flow to the heart muscle, SPECT and PET"),
+                ("ct", "coronary-ct-angiogram", "Coronary CT", "The heart arteries in detail, without a catheter"),
+                ("vascular", "vascular-ultrasound", "Vascular imaging", "Blood flow in the neck, belly, arms and legs")]
+
+
+def rings():
+    """The 17-segment bull's-eye used to read heart scans, as line art."""
+    c = 400
+    out = "".join(f'<circle cx="{c}" cy="{c}" r="{q}"/>' for q in (310, 395))
+    out += "".join(f'<path d="M{_pt(c,c,310,a)}L{_pt(c,c,395,a)}"/>' for a in range(0, 360, 30))
+    return f'<svg class="rings" viewBox="0 0 800 800" aria-hidden="true">{out}</svg>'
+
+
+MAIN = ["Google Scholar", "ResearchGate", "LinkedIn", "X"]
+PURL = {n: u for n, u, _ in PROFILES}
+
+
+def profile_links(cls):
+    return f'<ul class="{cls}">' + "".join(f'<li>{ext(PURL[n], "X (Twitter)" if n == "X" else n)}</li>' for n in MAIN) + "</ul>"
+
+
+def more(href, text): return f'<p class="more"><a href="{href}">{text}</a></p>'
+
+
 # ---------- home ----------
+f1, f2, f3 = STUDIES[0], STUDIES[1], STUDIES[3]
 home = f"""
 <section class="hero"><div class="wrap">
+{rings()}
 <div class="who">
 <h1>Neel N. Patel, MD</h1>
-<p class="lede">Physician in cardiovascular medicine. He cares for people with heart and blood vessel disease, from prevention and diagnosis through treatment in the hospital and the clinic.</p>
-<p class="acts"><a class="btn" href="/patients/">Patient care</a><a class="btn alt" href="/cv/">Training and CV</a></p>
+<p class="lede">Physician in cardiovascular medicine, clinical researcher and teacher.</p>
+<p class="acts"><a class="btn" href="/patients/">Patient care</a><a class="btn alt" href="/research/">Research</a></p>
+{profile_links("social")}
 </div>
-<picture><source srcset="/assets/neel-patel.webp" type="image/webp"><img src="/assets/neel-patel.jpg" width="375" height="525" alt="Portrait of Dr. Neel Patel in a navy suit and blue tie"></picture>
+<picture><source srcset="/assets/portrait.webp" type="image/webp"><img src="/assets/portrait.jpg" width="960" height="1344" alt="Portrait of Dr. Neel Patel in a navy suit and blue tie" fetchpriority="high"></picture>
 </div></section>
 
 <section class="wrap facts" aria-label="At a glance"><dl>
 <div><dt>Board certified</dt><dd>Internal medicine, American Board of Internal Medicine</dd></div>
 <div><dt>Imaging board exams passed</dt><dd>Adult echocardiography and nuclear cardiology</dd></div>
+<div><dt>Editorial role</dt><dd>Associate Editor, <i>European Heart Journal Open</i>, 2027 to 2029</dd></div>
 <div><dt>Languages</dt><dd>English, Gujarati and Hindi</dd></div>
-<div><dt>Recognition</dt><dd>Guardian Angel Award, nominated by patients and families</dd></div>
 </dl></section>
 
-<section class="band"><div class="wrap split flush"><h2>Conditions he cares for</h2>
-<ul class="links">{"".join(f'<li><a href="/patients/#{i}">{t}</a></li>' for i, t, _ in CONDITIONS)}</ul></div></section>
+<section class="wrap care">
+<div class="intro"><h2>Patient care</h2>
+<p class="big">He cares for people with heart and blood vessel disease in the hospital, the cardiac intensive care unit and the clinic, from prevention through treatment.</p>
+{more("/patients/", "Conditions, tests and how to see Dr. Patel")}</div>
+<ul class="run">{"".join(f'<li><a href="/patients/#{i}">{t}</a></li>' for i, t, _ in CONDITIONS)}</ul>
+</section>
 
-{sec("tests", "Heart tests and imaging", '<p>Dr. Patel performs and interprets these studies:</p><ul class="cols"><li>Transthoracic and transesophageal echocardiography</li><li>Exercise stress testing</li><li>Nuclear perfusion imaging, SPECT and PET</li><li>Coronary CT angiography</li><li>Vascular imaging</li></ul><p><a href="/patients/#tests">What to expect from each test</a></p>')}
-{sec("visit", "Where he practices", ADDRESS + '<p><a href="/patients/#visit">How to arrange a visit and what to bring</a></p>')}
-{sec("more", "Research and teaching", '<p>Dr. Patel also studies outcomes in heart disease and the safe use of artificial intelligence in cardiology, and he teaches medical students and internal medicine residents.</p><p><a href="/research/">Read about his research</a></p>')}
+<section class="reads"><svg width="0" height="0" aria-hidden="true"><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></svg>
+<div class="wrap"><h2>Heart tests he performs and reads</h2>
+<ul>{"".join(f'<li><a href="/patients/#{a}">{art(k)}<strong>{t}</strong><span>{d}</span></a></li>' for k, a, t, d in STUDIES_READ)}</ul></div></section>
+
+<section class="wrap work">
+<div class="intro"><h2>Research</h2>
+<p class="big">He uses national data to learn who does well after heart disease and heart procedures, who does not, and why. He also studies how to make artificial intelligence safe for patients.</p>
+<p>{npub} journal articles. Current citation counts are on {ext(PURL["Google Scholar"], "Google Scholar")}.</p>
+{more("/research/", "Studies, editorials and collaboration")}{more("/publications/", "All publications")}</div>
+<div class="papers">{study(*f1).replace('class="study"', 'class="study lead"')}{study(*f2)}{study(*f3)}</div>
+</section>
+
+<section class="path"><div class="wrap"><h2>Training and experience</h2>
+<ol>
+<li><span>2014 to 2020</span><strong>Medical school</strong>B.J. Medical College, Gujarat University, Ahmedabad</li>
+<li><span>2021 to 2024</span><strong>Internal medicine residency</strong>New York Medical College at Landmark Medical Center</li>
+<li><span>2024 to 2027</span><strong>Cardiovascular disease fellowship</strong>University of Tennessee Health Science Center, Nashville</li>
+</ol>
+{more("/cv/", "Full CV, with a PDF to download")}</div></section>
+
+<section class="wrap media">
+<div class="intro"><h2>Talks and media</h2>{more("/media/", "All talks, interviews and news")}</div>
+<ul>
+<li><a href="https://youtu.be/YvjEfLMvYo0" rel="noopener"><span class="kind play">Video</span><strong>Winning pitch at the ACC Heart Tank</strong><span>RAD-SAFE, a radiation safety bundle for the cath lab. December 2025</span></a></li>
+<li><a href="https://www.cardionerds.com/426-case-report-a-ruptured-saccular-aortic-aneurysm-into-the-right-ventricle-university-of-tennessee-nashville/" rel="noopener"><span class="kind wavef">Podcast</span><strong>CardioNerds episode 426</strong><span>An aortic aneurysm that ruptured into the right ventricle. September 2025</span></a></li>
+<li><a href="https://youtu.be/cJWLCds-bfU" rel="noopener"><span class="kind play">Video</span><strong>Reading the ECG with AI</strong><span>Interview with Dr. Antonius Büscher for the ACC. March 2025</span></a></li>
+</ul></section>
+
+<section class="wrap honors"><div class="intro"><h2>Recognition</h2>{more("/cv/#honors", "All honors and service")}</div>
+{rows([("2026", "Guardian Angel Award, Ascension Saint Thomas", "Nominated by patients and families."),
+       ("2026", "Champion, ACC Tennessee Chapter Jeopardy", "Team member."),
+       ("2025", "Winner, ACC Heart Tank for the Cardiovascular Investigator", "Interventional cardiology."),
+       ("2025", "Reviewer of the Month", "<i>Cardiovascular Diagnosis and Therapy</i>.")])}</section>
+
+<section class="wrap reach"><div class="intro"><h2>Contact</h2></div>
+<div><h3>Patients</h3>{ADDRESS}{more("/patients/#visit", "How to arrange a visit")}</div>
+<div><h3>Research, editorial and speaking</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a></p>{more("/contact/", "Contact details and all profiles")}</div>
+</section>
 """
 page("/", "Neel N. Patel, MD | Cardiovascular Medicine",
-     "Neel N. Patel, MD, is a physician in cardiovascular medicine. Conditions he cares for, heart tests and imaging, where he practices, training, research and contact.", home)
+     "Neel N. Patel, MD, is a physician in cardiovascular medicine. Conditions he cares for, heart tests and imaging, where he practices, training, research and contact.", home, cls="home")
 
 # ---------- patients ----------
 patients = head("Patient care", "Conditions Dr. Patel cares for, what heart tests involve, and how to see him.") + \
@@ -329,7 +445,7 @@ patients = head("Patient care", "Conditions Dr. Patel cares for, what heart test
 <p>He speaks English, Gujarati and Hindi.</p>
 <p>He received the Guardian Angel Award at Ascension Saint Thomas in 2026. Patients and families nominate staff for exceptional care.</p>""") + \
     sec("conditions", "Conditions", "".join(f'<h3 id="{i}">{t}</h3><p>{d}</p>' for i, t, d in CONDITIONS)) + \
-    sec("tests", "Heart tests", '<div class="tests">' + "".join(f"<details><summary>{t}</summary><p>{d}</p></details>" for t, d in TESTS)
+    sec("tests", "Heart tests", '<div class="tests">' + "".join(f'<details id="{re.sub("[^a-z]+", "-", t.lower().split(" (")[0]).strip("-")}"><summary>{t}</summary><p>{d}</p></details>' for t, d in TESTS)
         + "</div><p>These are general descriptions. Follow the instructions your own care team gives you, since they may differ.</p>") + \
     sec("visit", "Seeing Dr. Patel", f"""
 <p>He practices at:</p>

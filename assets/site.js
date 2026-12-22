@@ -20,6 +20,13 @@
     });
   }
 
+  // Open a test description when a link points at it
+  function reveal() {
+    var t = location.hash && d.getElementById(location.hash.slice(1));
+    if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); }
+  }
+  addEventListener('hashchange', reveal); reveal();
+
   d.querySelectorAll('[data-copy]').forEach(function (b) {
     if (!navigator.clipboard) return;
     b.hidden = false;
