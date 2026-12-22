@@ -1,4 +1,13 @@
 TY  - JOUR
+AU  - Global Burden of Disease Study 2023 authors,
+TI  - State-level burden of mental disorders across childhood and adolescence in India: findings from the Global Burden of Disease Study 2023
+JO  - The Lancet Regional Health - Southeast Asia
+PY  - 2026
+DO  - 10.1016/j.lansea.2026.100908
+SP  - 100908
+ER  - 
+
+TY  - JOUR
 AU  - GBD 2023 Diet Collaborators,
 TI  - Global, regional, and national disease burden attributable to dietary risks in adults aged 25 years and older, 1990-2023: a systematic analysis for the Global Burden of Disease Study 2023
 JO  - The Lancet Public Health
@@ -221,7 +230,7 @@ TY  - JOUR
 AU  - Patel, NN
 AU  - Zurick, AO
 TI  - Rupture of a Large Aortic Pseudoaneurysm into the Right Ventricle with Formation of Aorto-right Ventricular Fistula
-JO  - US Cardiology
+JO  - US Cardiology Review
 PY  - 2026
 VL  - 20
 DO  - 10.15420/usc.2025.07
@@ -776,11 +785,23 @@ TY  - JOUR
 AU  - Hamza, M
 AU  - Sattar, Y
 AU  - Fakhra, S
+AU  - Patel, N
+AU  - Karamat, M
+AU  - Razzaq, S
+AU  - Saeed, A
+AU  - Harmouch, KM
+AU  - Elgendy, I
+AU  - Mamas, M
+AU  - Prasad, A
+AU  - AlJaroudi, W
+AU  - Daggubati, R
+AU  - Alraies, MC
 TI  - Metformin Continuation Versus Holding Pre and Post Coronary Angiography with Normal Renal Function: A Systematic Review and Meta-Analysis
-JO  - Transformative Medicine (T-Med)
+JO  - Transformative Medicine
 PY  - 2024
 VL  - 3
 IS  - 1
+DO  - 10.54299/tmed/blxr6776
 SP  - 1
 EP  - 15
 ER  - 

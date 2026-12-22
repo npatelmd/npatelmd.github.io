@@ -12,6 +12,10 @@ A plain HTML site for GitHub Pages. The pages are already built, so Pages can se
 
 To preview, run `python3 -m http.server` here and open http://localhost:8000.
 
+## When you change jobs
+
+Edit the block marked "change these when your position changes" at the top of `build.py`: email, hospital, address, affiliation, and `TRAINING_NOTE`. Set `TRAINING_NOTE = ""` when fellowship ends. Then run `python3 build.py` and save a new CV PDF.
+
 ## Use neelpatel.health
 
 1. At the domain registrar, add four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. Add a CNAME record for `www` pointing to `npatelmd.github.io`.

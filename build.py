@@ -13,6 +13,15 @@ PUBS = json.loads((ROOT / "data/publications.json").read_text())
 ABS = json.loads((ROOT / "data/abstracts.json").read_text())
 e = html.escape
 
+# ---------- change these when your position changes ----------
+EMAIL = "npate114@uthsc.edu"
+HOSPITAL = "Ascension Saint Thomas Hospital West"
+STREET, CITY, STATE, ZIP = "4220 Harding Pike", "Nashville", "TN", "37205"
+AFFILIATION = "University of Tennessee Health Science Center"
+# Shown once, on the patient page. Set to "" after fellowship ends in June 2027.
+TRAINING_NOTE = ("Dr. Patel is completing his cardiology fellowship, which runs from July 2024 to June 2027. "
+                 "During this training he cares for patients together with a supervising cardiologist.")
+
 TOPICS = [
     ("coronary", "Coronary disease and heart attack", ["Coronary and", "heart attack"]),
     ("rhythm", "Heart failure, rhythm and cardiac arrest", ["Heart failure", "and rhythm"]),
@@ -36,7 +45,7 @@ PROFILES = [
     ("X", "https://x.com/NPatelMD", "@NPatelMD"),
 ]
 
-NAV = [("/patients/", "Patients"), ("/research/", "Research"), ("/publications/", "Publications"),
+NAV = [("/patients/", "Patient care"), ("/research/", "Research"), ("/publications/", "Publications"),
        ("/cv/", "CV"), ("/media/", "Talks and media"), ("/contact/", "Contact")]
 
 
@@ -144,13 +153,13 @@ PERSON = {
     "@context": "https://schema.org", "@type": "Person", "@id": SITE + "/#neel-patel",
     "name": "Neel N. Patel, MD", "givenName": "Neel", "additionalName": "Navinkumar", "familyName": "Patel",
     "honorificSuffix": "MD", "alternateName": ["Neel Navinkumar Patel", "Neel N Patel", "NN Patel"],
-    "jobTitle": "Cardiovascular Disease Fellow", "url": SITE + "/", "image": SITE + "/assets/neel-patel.jpg",
-    "email": "mailto:npate114@uthsc.edu",
+    "jobTitle": "Physician, Cardiovascular Medicine", "url": SITE + "/", "image": SITE + "/assets/neel-patel.jpg",
+    "email": "mailto:" + EMAIL,
     "affiliation": [
-        {"@type": "CollegeOrUniversity", "name": "University of Tennessee Health Science Center"},
-        {"@type": "Hospital", "name": "Ascension Saint Thomas Hospital West",
-         "address": {"@type": "PostalAddress", "streetAddress": "4220 Harding Pike", "addressLocality": "Nashville",
-                     "addressRegion": "TN", "postalCode": "37205", "addressCountry": "US"}}],
+        {"@type": "CollegeOrUniversity", "name": AFFILIATION},
+        {"@type": "Hospital", "name": HOSPITAL,
+         "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": CITY,
+                     "addressRegion": STATE, "postalCode": ZIP, "addressCountry": "US"}}],
     "alumniOf": [
         {"@type": "CollegeOrUniversity", "name": "B.J. Medical College, Gujarat University"},
         {"@type": "Organization", "name": "New York Medical College / Landmark Medical Center, Internal Medicine Residency"}],
@@ -187,7 +196,7 @@ def page(path, title, desc, body, extra_ld=None, cls=""):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Neel N. Patel, MD, cardiology fellow and outcomes researcher, Nashville">
+<meta property="og:image:alt" content="Neel N. Patel, MD, cardiovascular medicine">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@NPatelMD">
 <meta name="color-scheme" content="light dark">
@@ -208,8 +217,8 @@ def page(path, title, desc, body, extra_ld=None, cls=""):
 {body}
 </main>
 <footer><div class="wrap">
-<p>Neel N. Patel, MD<br>Department of Cardiovascular Medicine, University of Tennessee Health Science Center, Nashville</p>
-<p>This site gives general information. It is not medical advice, and it does not speak for the University of Tennessee or Ascension Saint Thomas.</p>
+<p>Neel N. Patel, MD<br>Cardiovascular medicine</p>
+<p>This site gives general information. It is not medical advice, and it does not speak for any hospital or university.</p>
 <p>Last updated {UPDATED_TEXT}</p>
 </div></footer>
 <script src="/assets/site.js" defer></script>
@@ -261,81 +270,80 @@ def study(pmid, q, txt):
             f'<p class="src"><i>{e(p["journal"])}</i> {e(cite(p))}</p></article>')
 
 
+# ---------- clinical content ----------
+CONDITIONS = [
+    ("coronary-disease", "Coronary artery disease and chest pain", "Narrowed heart arteries can cause chest pressure, breathlessness or a heart attack. Care combines medicines, risk factor control and, when needed, a procedure to restore blood flow."),
+    ("heart-failure", "Heart failure", "The heart does not pump or fill as well as the body needs, which leads to breathlessness, swelling and tiredness. Several medicines now help people live longer and stay out of the hospital."),
+    ("valve-disease", "Heart valve disease", "A valve may be too tight or may leak. Ultrasound shows how severe it is and helps decide between watching closely and repairing or replacing the valve."),
+    ("rhythm", "Atrial fibrillation and other rhythm problems", "An irregular or fast heartbeat may cause palpitations, or nothing at all. Treatment aims to control symptoms and, in atrial fibrillation, to lower the risk of stroke."),
+    ("prevention", "High blood pressure, cholesterol and prevention", "Treating these early lowers the chance of a heart attack or stroke. Care starts with your own risk, your family history and daily habits."),
+    ("cardiomyopathy", "Hypertrophic cardiomyopathy", "The heart muscle is thicker than normal, often for inherited reasons. Imaging guides treatment, and close relatives may need testing too."),
+    ("amyloidosis", "Cardiac amyloidosis", "Abnormal protein builds up in the heart and makes it stiff. It is often mistaken for other causes of heart failure, and finding it early matters because treatments exist."),
+    ("cardio-oncology", "Heart care during and after cancer treatment", "Some cancer treatments can affect the heart. Checking the heart before, during and after treatment can catch problems early."),
+    ("vascular", "Blood vessel disease", "Blocked leg arteries, clots and enlarged vessels are found with ultrasound or CT and treated with medicines, exercise or procedures."),
+]
+TESTS = [
+    ("Echocardiogram", "An ultrasound of the heart. A probe is moved across your chest while you lie on your side. It shows how well the heart squeezes and how the valves open and close. It uses no radiation."),
+    ("Transesophageal echocardiogram", "An ultrasound taken from inside the food pipe, which sits right behind the heart. It gives a closer view of the valves and is usually done with sedation. You will be asked not to eat or drink beforehand and will need someone to take you home."),
+    ("Exercise and nuclear stress tests (SPECT or PET)", "A stress test shows how the heart responds to work, usually on a treadmill. A nuclear test adds pictures of blood flow to the heart muscle, using a small amount of radioactive tracer. If you cannot exercise, a medicine can be used instead. You may be asked to avoid caffeine beforehand."),
+    ("Coronary CT angiogram", "A CT scan that shows the arteries of the heart after contrast dye is given through a vein. Tell the team about any kidney disease, pregnancy or past reaction to contrast."),
+    ("Vascular ultrasound", "An ultrasound of the arteries or veins in the neck, belly, arms or legs. It looks for narrowing, blockages and clots."),
+    ("Heart catheterization", "A thin tube is passed through an artery or vein, usually from the wrist, groin or neck, to measure pressures in the heart or to look at the coronary arteries with contrast dye."),
+]
+ADDRESS = f"<address>{HOSPITAL}<br>{STREET}<br>{CITY}, {STATE} {ZIP}</address>"
+
 # ---------- home ----------
 home = f"""
 <section class="hero"><div class="wrap">
 <div class="who">
 <h1>Neel N. Patel, MD</h1>
-<p class="lede">Cardiology fellow at the University of Tennessee Health Science Center in Nashville. He cares for patients at Ascension Saint Thomas Hospital West, with a focus on cardiac imaging, and studies how people with heart disease fare across the United States.</p>
-<p class="acts"><a class="btn" href="/patients/">Information for patients</a><a class="btn alt" href="/cv/">Training and CV</a></p>
+<p class="lede">Physician in cardiovascular medicine. He cares for people with heart and blood vessel disease, from prevention and diagnosis through treatment in the hospital and the clinic.</p>
+<p class="acts"><a class="btn" href="/patients/">Patient care</a><a class="btn alt" href="/cv/">Training and CV</a></p>
 </div>
 <picture><source srcset="/assets/neel-patel.webp" type="image/webp"><img src="/assets/neel-patel.jpg" width="375" height="525" alt="Portrait of Dr. Neel Patel in a navy suit and blue tie"></picture>
 </div></section>
 
 <section class="wrap facts" aria-label="At a glance"><dl>
-<div><dt>Board certification</dt><dd>Internal medicine, American Board of Internal Medicine</dd></div>
-<div><dt>Imaging board exams passed</dt><dd>Adult echocardiography (NBE) and nuclear cardiology (CBNC), 2026</dd></div>
-<div><dt>Editorial role</dt><dd>Associate Editor, <i>European Heart Journal Open</i>, 2027 to 2029</dd></div>
-<div><dt>Published work</dt><dd><a href="/publications/">{npub} journal articles</a>, cited more than 3,000 times on {ext(PROFILES[0][1], "Google Scholar")}</dd></div>
+<div><dt>Board certified</dt><dd>Internal medicine, American Board of Internal Medicine</dd></div>
+<div><dt>Imaging board exams passed</dt><dd>Adult echocardiography and nuclear cardiology</dd></div>
+<div><dt>Languages</dt><dd>English, Gujarati and Hindi</dd></div>
+<div><dt>Recognition</dt><dd>Guardian Angel Award, nominated by patients and families</dd></div>
 </dl></section>
 
-<section class="band"><div class="wrap mapgrid">
-<div>
-<h2>{npub} papers on one map</h2>
-<p>Cardiologists read heart scans on a bull's-eye plot. This one shows Dr. Patel's published work. Each wedge is a topic. The rings run from 2018 to 2021 at the center out to 2026 at the edge, and stronger color means more papers.</p>
-<p class="readout" aria-live="polite">Choose a segment to see those papers.</p>
-<p><a href="/publications/">See the full list</a></p>
-</div>
-{polar_map()}
-</div></section>
+<section class="band"><div class="wrap split flush"><h2>Conditions he cares for</h2>
+<ul class="links">{"".join(f'<li><a href="/patients/#{i}">{t}</a></li>' for i, t, _ in CONDITIONS)}</ul></div></section>
 
-<section class="wrap split"><h2>Selected studies</h2><div class="studies">
-{"".join(study(*s) for s in STUDIES[:4])}
-<p><a href="/research/">More about his research</a></p>
-</div></section>
-
-{sec("recent", "Recent", rows([
-    ("January 2027", "Begins as Associate Editor, <i>European Heart Journal Open</i>", "Three-year term with the European Society of Cardiology journal."),
-    ("December 2026", "Passed the nuclear cardiology board examination", "Certification Board of Nuclear Cardiology."),
-    ("November 2026", "Six abstracts at the AHA Scientific Sessions", "National analyses of atrial fibrillation, acute coronary syndrome, pulmonary embolism and cardiovascular-kidney-metabolic syndrome, published in <i>Circulation</i>."),
-    ("November 2026", "Public comment to the FDA on medical device guidance", ext("https://www.regulations.gov/comment/FDA-2012-N-1021-0112", "Read the comment on Regulations.gov")),
-    ("October 2026", "Joined the Society for Vascular Medicine's Jaff Fellows Leadership Institute", "Cohort IV, through June 2027."),
-]))}
+{sec("tests", "Heart tests and imaging", '<p>Dr. Patel performs and interprets these studies:</p><ul class="cols"><li>Transthoracic and transesophageal echocardiography</li><li>Exercise stress testing</li><li>Nuclear perfusion imaging, SPECT and PET</li><li>Coronary CT angiography</li><li>Vascular imaging</li></ul><p><a href="/patients/#tests">What to expect from each test</a></p>')}
+{sec("visit", "Where he practices", ADDRESS + '<p><a href="/patients/#visit">How to arrange a visit and what to bring</a></p>')}
+{sec("more", "Research and teaching", '<p>Dr. Patel also studies outcomes in heart disease and the safe use of artificial intelligence in cardiology, and he teaches medical students and internal medicine residents.</p><p><a href="/research/">Read about his research</a></p>')}
 """
-page("/", "Neel N. Patel, MD | Cardiology Fellow and Researcher, Nashville",
-     "Neel N. Patel, MD, is a cardiology fellow at the University of Tennessee Health Science Center in Nashville: patient information, research, publications, CV and contact.", home)
+page("/", "Neel N. Patel, MD | Cardiovascular Medicine",
+     "Neel N. Patel, MD, is a physician in cardiovascular medicine. Conditions he cares for, heart tests and imaging, where he practices, training, research and contact.", home)
 
 # ---------- patients ----------
-TESTS = [
-    ("Echocardiogram", "An ultrasound of the heart. A probe is moved across your chest while you lie on your side. It shows how well the heart squeezes and how the valves open and close. It uses no radiation."),
-    ("Transesophageal echocardiogram", "An ultrasound taken from inside the food pipe, which sits right behind the heart. It gives a closer view of the valves and is usually done with sedation. You will be asked not to eat or drink beforehand and will need someone to take you home."),
-    ("Nuclear stress test (SPECT or PET)", "Pictures of blood flow to the heart muscle at rest and under stress, using a small amount of radioactive tracer. Stress comes from walking on a treadmill or from a medicine. You may be asked to avoid caffeine beforehand."),
-    ("Coronary CT angiogram", "A CT scan that shows the arteries of the heart after contrast dye is given through a vein. Tell the team about any kidney disease, pregnancy or past reaction to contrast."),
-    ("Vascular ultrasound", "An ultrasound of the arteries or veins in the neck, belly, arms or legs. It looks for narrowing, blockages and clots."),
-    ("Heart catheterization", "A thin tube is passed through an artery or vein, usually from the wrist, groin or neck, to measure pressures in the heart or to look at the coronary arteries with contrast dye."),
-]
-patients = head("For patients", "Who Dr. Patel is, how to see him, and what common heart tests involve.") + \
+patients = head("Patient care", "Conditions Dr. Patel cares for, what heart tests involve, and how to see him.") + \
     '<div class="wrap"><p class="urgent"><strong>Chest pain, trouble breathing, fainting, or sudden weakness on one side?</strong> Call 911 now. Do not use this website or email for an emergency.</p></div>' + \
-    sec("about", "About your doctor", """
-<p>Dr. Patel is board certified in internal medicine and is completing specialty training in heart and blood vessel disease. This training is called a fellowship. Fellows care for patients together with a supervising cardiologist, who is responsible for the plan of care.</p>
-<p>He sees patients in the hospital and in the cardiology clinic. He has a particular interest in heart imaging, prevention and cholesterol, thickened heart muscle (hypertrophic cardiomyopathy), cardiac amyloidosis, and heart care for people with cancer.</p>
+    sec("about", "About Dr. Patel", f"""
+<p>Dr. Patel is a physician in cardiovascular medicine and is board certified in internal medicine. He sees patients in the hospital, in the cardiac intensive care unit and in the cardiology clinic.</p>
+{f"<p>{TRAINING_NOTE}</p>" if TRAINING_NOTE else ""}
 <p>He speaks English, Gujarati and Hindi.</p>
-<p>In 2026 he received the Guardian Angel Award at Ascension Saint Thomas, for which patients choose the recipient.</p>""") + \
-    sec("visit", "Seeing Dr. Patel", """
+<p>He received the Guardian Angel Award at Ascension Saint Thomas in 2026. Patients and families nominate staff for exceptional care.</p>""") + \
+    sec("conditions", "Conditions", "".join(f'<h3 id="{i}">{t}</h3><p>{d}</p>' for i, t, d in CONDITIONS)) + \
+    sec("tests", "Heart tests", '<div class="tests">' + "".join(f"<details><summary>{t}</summary><p>{d}</p></details>" for t, d in TESTS)
+        + "</div><p>These are general descriptions. Follow the instructions your own care team gives you, since they may differ.</p>") + \
+    sec("visit", "Seeing Dr. Patel", f"""
 <p>He practices at:</p>
-<address>Ascension Saint Thomas Hospital West<br>4220 Harding Pike<br>Nashville, TN 37205</address>
-<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Ascension+Saint+Thomas+Hospital+West+4220+Harding+Pike+Nashville" rel="noopener">Open in Google Maps</a></p>
+{ADDRESS}
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query={HOSPITAL.replace(' ', '+')}+{STREET.replace(' ', '+')}+{CITY}" rel="noopener">Open in Google Maps</a></p>
 <p>Appointments, test results, refills and medical questions go through the hospital or your clinic, by phone or patient portal. Please do not email health information. Email is not private enough for it, and messages may not be read in time.</p>
 <h3>What to bring</h3>
 <ul><li>A list of your medicines and doses, or the bottles themselves</li><li>Results of past heart tests, and the names of doctors who treated you</li><li>Home blood pressure readings, if you keep them</li><li>Your questions, written down with the most important first</li></ul>""") + \
-    sec("tests", "Common heart tests", '<div class="tests">' + "".join(f"<details><summary>{t}</summary><p>{d}</p></details>" for t, d in TESTS)
-        + "</div><p>These are general descriptions. Follow the instructions your own care team gives you, since they may differ.</p>") + \
     sec("learn", "Trusted places to read more", '<ul class="plain">' + "".join(f"<li>{ext(u, t)}<br>{d}</li>" for t, u, d in [
         ("CardioSmart", "https://www.cardiosmart.org/", "Patient guides from the American College of Cardiology"),
         ("American Heart Association", "https://www.heart.org/", "Heart conditions, warning signs and healthy living"),
         ("MedlinePlus", "https://medlineplus.gov/", "Tests and medicines, from the National Library of Medicine")]) + "</ul>")
-page("/patients/", "For Patients | Neel N. Patel, MD, Cardiology, Nashville",
-     "How to see Dr. Neel Patel at Ascension Saint Thomas Hospital West in Nashville, what to bring, and what common heart tests involve. English, Gujarati, Hindi.", patients)
+page("/patients/", "Patient Care | Neel N. Patel, MD, Cardiovascular Medicine",
+     f"Heart conditions Dr. Neel Patel cares for, what heart tests involve, and how to see him at {HOSPITAL} in {CITY}. English, Gujarati, Hindi.", patients)
 
 # ---------- research ----------
 EDITORIALS = [
@@ -347,6 +355,12 @@ EDITORIALS = [
     ("The HFpEF Electrical Pathway Less Traveled?", "Arunthamakun J, Patel PJ, Ravichandran AK. <i>The American Journal of Cardiology</i> 2023; 207: 497-498", "10.1016/j.amjcard.2023.09.004", "37725853"),
 ]
 research = head("Research", "Dr. Patel uses national hospital, mortality and spending data to find out who does well after heart disease and heart procedures, who does not, and why. He also studies what it takes for artificial intelligence to be safe in cardiology.") + \
+    f"""<section class="band"><div class="wrap mapgrid"><div>
+<h2>{npub} papers by topic and year</h2>
+<p>This map borrows the bull's-eye plot that cardiologists use to read heart scans. Each wedge is a topic. The rings run from 2018 to 2021 at the center out to 2026 at the edge, and stronger color means more papers.</p>
+<p class="readout" aria-live="polite">Choose a segment to see those papers.</p>
+<p><a href="/publications/">See the full list</a></p>
+</div>{polar_map()}</div></section>""" + \
     f'<section class="wrap split"><h2>Selected studies</h2><div class="studies">{"".join(study(*s) for s in STUDIES)}</div></section>' + \
     sec("themes", "Areas of work", f"""
 <h3>Outcomes after heart procedures and heart attack</h3>
@@ -394,7 +408,7 @@ pubsb = head("Publications", f"{npub} journal articles, {npm} of them indexed in
 {groups}
 <p id="none" hidden>No papers match. Clear the filters or try a different word.</p>
 <aside class="note"><h2>About this list</h2>
-<p>Papers with a PubMed number were checked against PubMed in December 2026. Other researchers also publish as N Patel, so his name is shown in bold where he is the author meant. Global Burden of Disease papers list their authors as a collaborator group.</p>
+<p>Every paper was checked against PubMed, the publisher or a journal index in December 2026. Other researchers also publish as N Patel, so his name is shown in bold where he is the author meant. Global Burden of Disease papers list their authors as a collaborator group.</p>
 <p>Download the list: <a href="/publications/neel-patel-publications.bib" download>BibTeX</a> or <a href="/publications/neel-patel-publications.ris" download>RIS for EndNote and Zotero</a></p>
 <p>One preprint is not counted above: {ext("https://doi.org/10.1101/2023.08.01.23293526", "Trends in cardiac arrest mortality in the US, 1999-2020")}, medRxiv 2023.</p></aside>
 <details class="abs" id="abstracts"><summary>{len(ABS)} published conference abstracts</summary>{absh}</details>
@@ -447,9 +461,9 @@ def print_list():
     return out
 
 
-cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Cardiovascular Disease Fellow, University of Tennessee Health Science Center, Nashville.") + \
+cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Physician in cardiovascular medicine.") + \
     '<div class="wrap noprint"><p><a class="btn" href="/cv/Neel-N-Patel-MD-CV.pdf" download>Download CV (PDF)</a></p></div>' + \
-    '<div class="wrap printonly"><p>npate114@uthsc.edu<br>NPI 1679140479<br>ORCID 0000-0003-0738-998X</p></div>' + \
+    '<div class="wrap printonly"><p>' + EMAIL + '<br>NPI 1679140479<br>ORCID 0000-0003-0738-998X</p></div>' + \
     sec("training", "Education and training", rows([
         ("2024 to 2027", "Fellowship, Cardiovascular Disease", "University of Tennessee Health Science Center, Nashville, and Ascension Saint Thomas Hospital. ACGME accredited, July 2024 to June 2027. Program director: Timir K. Paul, MD, PhD, MPH."),
         ("2021 to 2024", "Residency, Internal Medicine", "New York Medical College at Landmark Medical Center, Woonsocket, Rhode Island. ACGME accredited. Included an elective in cardiac electrophysiology at Rhode Island Hospital, Brown University."),
@@ -463,32 +477,33 @@ cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Cardiovascular Disease
         ("October 2024", "Board certified, internal medicine", "American Board of Internal Medicine. " + ext("https://www.abim.org/verify-physician/", "Verify with ABIM") + "."),
         ("October 2020", "ECFMG certified", "Educational Commission for Foreign Medical Graduates. USMLE Steps 1, 2 CK and 3 completed."),
     ])) + \
-    sec("clinical", "Clinical skills", """<p>Developed in residency and fellowship training:</p>
-<ul><li>Transthoracic and transesophageal echocardiography</li><li>Nuclear stress testing, SPECT and PET</li><li>Coronary CT angiography</li><li>Vascular ultrasound</li><li>Left and right heart catheterization and coronary angiography</li><li>Pericardiocentesis</li></ul>
-<p>Clinical interests: multimodality imaging, preventive cardiology and lipids, hypertrophic cardiomyopathy, cardiac amyloidosis, cardio-oncology.</p>""") + \
+    sec("clinical", "Clinical experience", """<p>Evaluates and manages patients on inpatient cardiology services, in the cardiac intensive care unit and in outpatient cardiology clinics. Training and experience in:</p>
+<ul><li>Transthoracic and transesophageal echocardiography</li><li>Exercise stress testing and nuclear perfusion imaging, SPECT and PET</li><li>Coronary CT angiography</li><li>Vascular ultrasound</li><li>Left and right heart catheterization and coronary angiography</li><li>Pericardiocentesis</li></ul>
+<p>Clinical interests: multimodality imaging, preventive cardiology and lipids, hypertrophic cardiomyopathy, cardiac amyloidosis, cardio-oncology.</p>
+<p>Teaches and supervises medical students and internal medicine residents.</p>""") + \
     sec("editorial", "Editorial roles", rows([
         ("2027 to 2029", "Associate Editor, <i>European Heart Journal Open</i>", "European Society of Cardiology, Oxford University Press."),
         ("Since 2025", "Section Editor, <i>Journal of Precision Health</i>", "Editorial board member from April 2025; Section Editor from December 2026."),
         ("Since 2025", "Editorial Board Member, <i>Cardiovascular Diagnosis and Therapy</i>", ext("https://cdt.amegroups.org/post/view/reviewer-of-the-month-2025", "Reviewer of the Month") + ", April 2025."),
         ("Since 2026", "Early Career Editorial Board Member, <i>Heart Surgery Forum</i>", ""),
         ("2025", "Guest Editor, <i>Cureus</i>", ext("https://www.cureus.com/collections/125", "Digital Frontiers in Cardiovascular Care: AI, Big Data, and Beyond") + "."),
-        ("Other boards", "Editorial board and executive editor roles", "<i>AI Med</i>, <i>Archives of Clinical Case Reports</i>, <i>Current Trends in Cardiology</i>, <i>Journal of Clinical Cardiology and Case Reports</i>, <i>Opensource: Cardiology</i>."),
+        ("Also", "Editorial Board Member", "<i>AI Med</i>, <i>Archives of Clinical Case Reports</i>, <i>Current Trends in Cardiology</i>, <i>Journal of Clinical Cardiology and Case Reports</i>, <i>OpenSource: Cardiology</i>."),
     ])) + \
     sec("review", "Peer review and judging", rows([
         ("2026 to 2027", "Abstract reviewer, American College of Physicians", "Internal Medicine Meeting 2027."),
         ("2026", "Abstract and case reviewer, American College of Cardiology", "ACC.27 with the World Congress of Cardiology."),
         ("2025", "Judge, World Conference of Medical Student Research", "<i>International Journal of Medical Students</i>."),
-        ("Since 2021", "Journal peer reviewer", "<i>PLOS ONE</i>, <i>Annals of Medicine</i>, <i>BMC Cardiovascular Disorders</i>, <i>BMC Pulmonary Medicine</i>, <i>BMC Anesthesiology</i>, <i>Cardiovascular Diagnosis and Therapy</i>, <i>Cureus</i>, <i>Current Hypertension Reviews</i>, <i>European Cardiology Review</i>, <i>Frontiers in Cardiovascular Medicine</i>, <i>Frontiers in Surgery</i>, <i>Journal of Cardiothoracic Surgery</i>, <i>Journal of Clinical Ultrasound</i>, <i>World Journal of Cardiology</i> and others."),
+        ("Since 2021", "Journal peer reviewer", "<i>PLOS ONE</i>, <i>Annals of Medicine</i>, <i>BMC Cardiovascular Disorders</i>, <i>BMC Pulmonary Medicine</i>, <i>BMC Anesthesiology</i>, <i>Cardiovascular Diagnosis and Therapy</i>, <i>Cureus</i>, <i>Current Hypertension Reviews</i>, <i>European Cardiology Review</i>, <i>European Journal of Medical Research</i>, <i>Frontiers in Cardiovascular Medicine</i>, <i>Frontiers in Surgery</i>, <i>Journal of Cardiothoracic Surgery</i>, <i>Journal of Clinical Ultrasound</i>, <i>World Journal of Cardiology</i> and others."),
     ])) + \
     sec("honors", "Honors", rows([
         ("2026", "Champion, ACC Tennessee Chapter Jeopardy", "Team member. The team represents Tennessee at the national competition at ACC.27."),
-        ("2026", "Guardian Angel Award, Ascension Saint Thomas", "Recipient chosen by a patient."),
+        ("2026", "Guardian Angel Award, Ascension Saint Thomas", "Nominated by patients and families."),
         ("2026", "Finalist, ACC Heart Tank Tournament of Champions", "ACC.26, New Orleans."),
-        ("2025", "Winner, ACC Heart Tank for the Cardiovascular Investigator", ext("https://www.acc.org/Education-and-Meetings/Meetings/Meeting-Items/2025/07/01/Webinar-Heart-Tank-Interventional-Cardiology", "Interventional cardiology competition") + ", for RAD-SAFE."),
-        ("2025", "University of Tennessee travel award", "To represent the university at the ACC annual meeting."),
+        ("2025", "Winner, ACC Heart Tank for the Cardiovascular Investigator", ext("https://www.acc.org/Education-and-Meetings/Meetings/Meeting-Items/2025/07/01/Webinar-Heart-Tank-Interventional-Cardiology", "Interventional cardiology competition") + ", for RAD-SAFE. Unanimous choice of the judges."),
+        ("Fellowship", "University of Tennessee travel award", "To represent the university at the ACC annual meeting."),
         ("2024", "Second place, poster competition", "ACC Tennessee Chapter annual meeting."),
         ("2023", "Third place, MIT Grand Hack", "Early cancer detection track, with ClipCancer."),
-        ("Residency", "First and second prizes, poster competition", "ACC West Virginia Chapter."),
+        ("Residency", "First and second prizes, poster competition", "ACC West Virginia Chapter, as a co-author."),
         ("Residency", "Program Director's Recognition Award", "For complete follow-up in a heart failure quality improvement project."),
         ("2016", "Dr. P.C. Shah Gold Medal", "Highest score in anatomy among medical schools affiliated with Gujarat University."),
         ("2014", "Ranked 4th of more than 50,000 applicants", "Gujarat State medical school merit list."),
@@ -510,18 +525,24 @@ cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Cardiovascular Disease
     sec("societies", "Memberships", "<p>American College of Cardiology, American College of Physicians, American Heart Association, American Medical Association, American Society of Echocardiography, American Society of Nuclear Cardiology, American Society for Preventive Cardiology, European Society of Cardiology, Heart Failure Society of America, Heart Rhythm Society, Society for Cardiovascular Angiography and Interventions, Society of Cardiovascular Computed Tomography, Tennessee Medical Association.</p>") + \
     sec("pubs", "Publications", f'<p>{npub} journal articles and {len(ABS)} published conference abstracts, cited more than 3,000 times (Google Scholar, December 2026). The complete list is at <a href="/publications/">{SITE.replace("https://", "")}/publications</a>.</p>') + \
     sec("lang", "Languages", "<p>English, Gujarati, Hindi.</p>") + print_list()
-page("/cv/", "CV | Neel N. Patel, MD, Cardiovascular Disease Fellow",
-     "Training, board certification, editorial roles, honors and service of Neel N. Patel, MD, cardiology fellow in Nashville. Download the CV as a PDF.", cv, cls="cv")
+page("/cv/", "CV | Neel N. Patel, MD, Cardiovascular Medicine",
+     "Training, board certification, editorial roles, honors and service of Neel N. Patel, MD. Download the CV as a PDF.", cv, cls="cv")
 
 # ---------- media ----------
 media = head("Talks and media", "Interviews, podcasts, panels and presentations.") + \
+    sec("news", "News", rows([
+        ("January 2027", "Begins as Associate Editor, <i>European Heart Journal Open</i>", "Three-year term with the European Society of Cardiology journal."),
+        ("December 2026", "Passed the nuclear cardiology board examination", "Certification Board of Nuclear Cardiology."),
+        ("November 2026", "Six abstracts at the AHA Scientific Sessions", "National analyses of atrial fibrillation, acute coronary syndrome, pulmonary embolism and cardiovascular-kidney-metabolic syndrome, published in <i>Circulation</i>."),
+        ("October 2026", "Joined the Society for Vascular Medicine's Jaff Fellows Leadership Institute", "Cohort IV, through June 2027."),
+    ])) + \
     sec("watch", "Watch and listen", rows([
         ("December 2025", ext("https://youtu.be/YvjEfLMvYo0", "ACC Heart Tank: interventional cardiology"), "Dr. Patel presents RAD-SAFE, a radiation safety bundle for the cath lab. Video, American College of Cardiology."),
         ("September 2025", ext("https://www.cardionerds.com/426-case-report-a-ruptured-saccular-aortic-aneurysm-into-the-right-ventricle-university-of-tennessee-nashville/", "CardioNerds episode 426"), "A ruptured aortic aneurysm into the right ventricle, with Drs. Victoria Odeleye, Jay Ramsay and Andrew Zurick. Also on " + ext("https://open.spotify.com/episode/7hGQTGB5iag3BHfwMJ2AVt", "Spotify") + "."),
         ("March 2025", ext("https://youtu.be/cJWLCds-bfU", "Reading the ECG with AI: interview with Dr. Antonius Büscher"), "Dr. Patel interviews the investigator for the ACC's FITs On The Go series at ACC.25 in Chicago. Video."),
     ])) + \
     sec("press", "In the press", rows([
-        ("Interview", ext("https://meditechtoday.com/ai-in-healthcare-expert-tips-for-patient-data-communication/", "AI in healthcare: expert tips for patient data communication"), "Meditech Today."),
+        ("October 2026", ext("https://meditechtoday.com/ai-in-healthcare-expert-tips-for-patient-data-communication/", "AI in healthcare: expert tips for patient data communication"), "Meditech Today. Dr. Patel is one of the experts quoted."),
         ("September 2024", ext("https://www.medpagetoday.com/cardiology/prevention/111886", "Recent developments of interest in cardiovascular medicine"), "MedPage Today news roundup."),
         ("March 2023", ext("https://www.thecardiologyadvisor.com/news/poor-clinical-outcomes-reported-in-patients-with-covid-19-and-myocarditis/", "Poor clinical outcomes reported in patients with COVID-19 and myocarditis"), "The Cardiology Advisor."),
     ])) + \
@@ -542,15 +563,15 @@ page("/media/", "Talks and Media | Neel N. Patel, MD",
      "Videos, podcasts, press and talks featuring Neel N. Patel, MD: ACC Heart Tank, CardioNerds, FITs On The Go and more.", media)
 
 # ---------- contact ----------
-MAIL = "npate114@uthsc.edu"
+MAIL = EMAIL
 contact = head("Contact", "For research, editorial, speaking and professional inquiries.") + \
     sec("email", "Email", f'<p class="mail"><a href="mailto:{MAIL}">{MAIL}</a> <button type="button" data-copy="{MAIL}" hidden>Copy</button></p>'
         '<p>If you are a patient, please contact the hospital or your clinic instead. <a href="/patients/#visit">How to reach the care team</a></p>') + \
-    sec("post", "Mail", "<address>Neel N. Patel, MD<br>Department of Cardiovascular Medicine<br>University of Tennessee Health Science Center, Nashville<br>Ascension Saint Thomas Hospital West<br>4220 Harding Pike<br>Nashville, TN 37205</address>") + \
+    sec("post", "Mail", f"<address>Neel N. Patel, MD<br>Department of Cardiovascular Medicine<br>{AFFILIATION}<br>{HOSPITAL}<br>{STREET}<br>{CITY}, {STATE} {ZIP}</address>") + \
     sec("profiles", "Profiles and records", "<p>Several physicians and researchers are named Neel Patel. These records belong to the Dr. Patel on this site.</p><ul class='plain two'>"
         + "".join(f"<li>{ext(u, n)}<br>{e(d)}</li>" for n, u, d in PROFILES) + "</ul><p>He publishes as Neel N. Patel, Neel Navinkumar Patel, Patel NN and Patel N.</p>")
 page("/contact/", "Contact | Neel N. Patel, MD",
-     "Email, mailing address, ORCID, Google Scholar, NPI and other profiles for Neel N. Patel, MD, Nashville.", contact)
+     "Email, mailing address, ORCID, Google Scholar, NPI and other profiles for Neel N. Patel, MD.", contact)
 
 page("/404.html", "Page not found | Neel N. Patel, MD", "This page does not exist.", head("Page not found", "The address may have changed.")
      + '<div class="wrap"><p>Try the <a href="/">home page</a>, the <a href="/publications/">publication list</a> or <a href="/contact/">contact details</a>.</p></div>')
