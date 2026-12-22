@@ -23,3 +23,7 @@ Edit the block marked "change these when your position changes" at the top of `b
 3. Set `SITE = "https://neelpatel.health"` in `build.py`, run it, and push.
 
 The typeface is Mona Sans, under the SIL Open Font License (`assets/fonts/LICENSE.txt`).
+
+## Photographs
+
+Photographs are in `assets/photos/`, each as a full-size `.webp` and a 640-pixel `-s.webp`. They are always shown whole, never cropped. To add one, save both files, add its width and height to `data/photos.json`, and use `fig("name", "Caption", "Description for screen readers")` in `build.py`; `row(...)` puts several side by side at one height. Certificate numbers and the Guardian Angel donor's name were removed, and the cath lab monitor was blurred, before the pictures were added.
