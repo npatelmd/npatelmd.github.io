@@ -6,7 +6,7 @@ import html, json, math, pathlib, re
 import hashlib
 from collections import Counter
 
-SITE = "https://npatelmd.github.io"   # change to https://neelpatel.health once DNS points here
+SITE = "https://neelpatel.health"   # the custom domain; also written to CNAME for GitHub Pages
 UPDATED = "2026-12-22"
 UPDATED_TEXT = "December 22, 2026"
 ROOT = pathlib.Path(__file__).parent
@@ -739,4 +739,5 @@ paths = ["/"] + [h for h, _ in NAV]
     + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod></url>\n" for p in paths) + "</urlset>\n")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 (ROOT / ".nojekyll").write_text("")
+(ROOT / "CNAME").write_text(SITE.split("//")[1] + "\n")
 print("built", len(paths) + 1, "pages;", npub, "papers;", len(ABS), "abstracts")

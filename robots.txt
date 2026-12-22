@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://npatelmd.github.io/sitemap.xml
+Sitemap: https://neelpatel.health/sitemap.xml
