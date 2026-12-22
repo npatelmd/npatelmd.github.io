@@ -365,7 +365,7 @@ def fig(name, cap, alt, sizes="(max-width:48rem) 92vw, 45vw", title=""):
 def row(*figs): return '<div class="photos">' + "".join(figs) + "</div>"
 
 
-CATH = ("cathlab", "In the cardiac catheterization lab.", "Dr. Patel in a sterile gown, mask and cap in the catheterization lab, beside a colleague")
+CATH = ("cathlab", "", "Dr. Patel in a sterile gown, mask and cap in the catheterization lab, beside a colleague")
 STAGE = ("stage", "Presenting RAD-SAFE at the Heart Tank Tournament of Champions. ACC.26, New Orleans, March 2026.", "Dr. Patel at the podium at ACC.26 with the RAD-SAFE title slide on the screen behind him")
 TCT = ("tct", "Presenting on frailty in surgical aortic valve replacement. TCT 2022, Boston.", "Dr. Patel presenting at a research station at the TCT 2022 conference")
 FINAL = ("finalists", "On stage at the Heart Tank Tournament of Champions. ACC.26, New Orleans.", "Heart Tank participants, Dr. Patel among them, on stage at ACC.26")
@@ -480,7 +480,7 @@ patients = head("Patient care", "Conditions Dr. Patel cares for, what heart test
 <p>He received the Guardian Angel Award at Ascension Saint Thomas in 2026. The program lets patients and their loved ones honor a caregiver who made a difference.</p></div>{fig("whitecoat", "", "Dr. Patel in a white coat", sizes="(max-width:48rem) 92vw, 26vw")}</div>""") + \
     sec("conditions", "Conditions", "".join(f'<h3 id="{i}">{t}</h3><p>{d}</p>' for i, t, d in CONDITIONS)) + \
     sec("tests", "Heart tests", '<div class="tests">' + "".join(f'<details id="{re.sub("[^a-z]+", "-", t.lower().split(" (")[0]).strip("-")}"><summary>{t}</summary><p>{d}</p></details>' for t, d in TESTS)
-        + "</div><p>These are general descriptions. Follow the instructions your own care team gives you, since they may differ.</p>" + row(fig(*CATH), fig("procedure", "During a catheter procedure.", "Dr. Patel and a colleague in sterile gowns during a catheter procedure"), fig("apron", "In a lead apron, worn to block X-rays.", "Dr. Patel in a mask, cap and orange lead apron"))) + \
+        + "</div><p>These are general descriptions. Follow the instructions your own care team gives you, since they may differ.</p>" + row(fig(*CATH), fig("procedure", "", "Dr. Patel and a colleague in sterile gowns during a catheter procedure"), fig("apron", "", "Dr. Patel in a mask, cap and orange lead apron"))) + \
     sec("visit", "Seeing Dr. Patel", f"""
 <p>He practices at:</p>
 {ADDRESS}
