@@ -7,8 +7,8 @@ import hashlib
 from collections import Counter
 
 SITE = "https://neelpatel.health"   # the custom domain; also written to CNAME for GitHub Pages
-UPDATED = "2026-12-22"
-UPDATED_TEXT = "December 22, 2026"
+UPDATED = "2026-12-24"
+UPDATED_TEXT = "December 24, 2026"
 ROOT = pathlib.Path(__file__).parent
 PUBS = json.loads((ROOT / "data/publications.json").read_text())
 ABS = json.loads((ROOT / "data/abstracts.json").read_text())
@@ -47,6 +47,7 @@ PROFILES = [
 ]
 
 NAV = [("/patients/", "Patient care"), ("/research/", "Research"), ("/publications/", "Publications"),
+       ("/recognition/", "Recognition"),
        ("/cv/", "CV"), ("/media/", "Talks and media"), ("/contact/", "Contact")]
 
 
@@ -169,6 +170,19 @@ PERSON = {
                    "Cardiovascular outcomes research", "Artificial intelligence in medicine"],
     "identifier": [{"@type": "PropertyValue", "propertyID": "NPI", "value": "1679140479"},
                    {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0000-0003-0738-998X"}],
+    "description": "Physician in cardiovascular medicine and clinical researcher in cardiovascular outcomes, cardiac imaging and the safe use of artificial intelligence in cardiology.",
+    "award": ["Winner, American College of Cardiology Heart Tank for the Cardiovascular Investigator, Interventional Cardiology, 2025",
+              "Guardian Angel Award, Ascension Saint Thomas, 2026", "Champion, ACC Tennessee Chapter Jeopardy, 2026 (team)",
+              "Dr. P.C. Shah Gold Medal, Gujarat University, 2016"],
+    "hasCredential": [
+        {"@type": "EducationalOccupationalCredential", "credentialCategory": "Board certification", "name": "Internal Medicine",
+         "recognizedBy": {"@type": "Organization", "name": "American Board of Internal Medicine"}},
+        {"@type": "EducationalOccupationalCredential", "credentialCategory": "Examination passed (testamur)", "name": "Adult Echocardiography (ASCeXAM)",
+         "recognizedBy": {"@type": "Organization", "name": "National Board of Echocardiography"}},
+        {"@type": "EducationalOccupationalCredential", "credentialCategory": "Examination passed (testamur)", "name": "Nuclear Cardiology",
+         "recognizedBy": {"@type": "Organization", "name": "Certification Board of Nuclear Cardiology"}}],
+    "memberOf": [{"@type": "Organization", "name": n} for n in (
+        "American College of Cardiology", "European Society of Cardiology", "American Heart Association", "Society for Cardiovascular Angiography and Interventions")],
     "sameAs": [u for n, u, _ in PROFILES if n != "PubMed"],
 }
 
@@ -226,7 +240,7 @@ def page(path, title, desc, body, extra_ld=None, cls=""):
 </main>
 <footer><div class="wrap">
 <div><p class="sig">Neel N. Patel, MD</p><p>Cardiovascular medicine</p></div>
-<div><h2>Pages</h2><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
+<div><h2>Pages</h2><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV + [("/about/", "Biography")])}</ul></div>
 <div><h2>Profiles</h2><ul>{"".join(f'<li>{ext(PURL[n], "X (Twitter)" if n == "X" else n)}</li>' for n in MAIN)}</ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{HOSPITAL}</li><li>{STREET}</li><li>{CITY}, {STATE} {ZIP}</li></ul></div>
 <p class="fine"><span>This site gives general information. It is not medical advice, and it does not speak for any hospital or university.</span> <span>Last updated {UPDATED_TEXT}</span></p>
@@ -433,6 +447,14 @@ home = f"""
 <div class="papers">{study(*f1)}{study(*f2)}{study(*f3)}</div>
 </div></section>
 
+<section class="usedby"><div class="wrap">
+<header><h2>Where his research has been used</h2>{more("/recognition/", "Recognition and impact")}</header>
+<ul>
+<li><strong>{ext("https://doi.org/10.1161/CIR.0000000000001412", "American Heart Association")}</strong><p>The 2026 Heart Disease and Stroke Statistics cite two of his studies, on cardiac arrest and on congenital heart disease.</p></li>
+<li><strong>{ext("https://doi.org/10.1186/s40560-025-00791-1", "Japanese Circulation Society")}</strong><p>A 2025 expert consensus on cardiogenic shock lists his study among its evidence.</p></li>
+<li><strong>{ext("https://doi.org/10.1161/JAHA.125.043469", "Community CPR planning")}</strong><p>An NIH-funded study cites his findings in support of its method for locating neighborhoods that most need CPR training.</p></li>
+</ul></div></section>
+
 <section class="stagebox"><div class="wrap">
 {fig(*STAGE, sizes="(max-width:60rem) 92vw, 60vw")}
 <div><h2>RAD-SAFE</h2>
@@ -448,7 +470,7 @@ home = f"""
 </ul></div></section>
 
 <section class="honors"><div class="wrap">
-<header><h2>Recognition</h2>{more("/cv/#honors", "All honors and service")}</header>
+<header><h2>Recognition</h2>{more("/recognition/#awards", "Awards and roles")}</header>
 {row(fig(ANGEL[0], "Ascension Saint Thomas, 2026. Patients and their loved ones use this award to honor a caregiver.", ANGEL[2], title="Guardian Angel Award"),
      fig(JEOP[0], "ACC Tennessee Chapter, 2026. Team member.", JEOP[2], title="Jeopardy champion"),
      fig(FINAL[0], "American College of Cardiology. Winner in interventional cardiology, 2025, and finalist in the Tournament of Champions at ACC.26.", FINAL[2], title="Heart Tank for the Cardiovascular Investigator"))}
@@ -528,8 +550,7 @@ research = head("Research", "Dr. Patel uses national hospital, mortality and spe
     ])) + \
     sec("innovation", "RAD-SAFE", "<p>RAD-SAFE is a proposal for a low-cost, real-time radiation safety bundle for the cardiac catheterization lab. It won the American College of Cardiology's Heart Tank competition for interventional cardiology in December 2025. Dr. Patel then presented it as a finalist in the Heart Tank Tournament of Champions at ACC.26 in New Orleans.</p><p>"
         + ext("https://youtu.be/YvjEfLMvYo0", "Watch the Heart Tank session") + "</p>" + row(fig(*STAGE))) + \
-    sec("editorials", "Editorials about this work", "<p>Editorials that journals published on papers Dr. Patel co-authored.</p><ul class='refs'>" + "".join(
-        f'<li>{ext(doi(d), e(t))}<p>{c}</p><p class="on">On: {ext(pub_url(BY[on]), e(BY[on]["title"]))}</p></li>' for t, c, d, on in EDITORIALS) + "</ul>") + \
+    sec("editorials", "Use by others", '<p>Medical societies and other researchers have cited this work, and journals have published editorials about it. <a href="/recognition/">Recognition and impact</a></p>') + \
     sec("policy", "Public comments to the FDA", rows([
         ("November 2026", ext("https://www.regulations.gov/comment/FDA-2012-N-1021-0112", "Proposed device guidances for fiscal year 2027"), "Center for Devices and Radiological Health. Docket FDA-2012-N-1021."),
         ("October 2026", ext("https://www.regulations.gov/comment/FDA-2026-N-7874-0406", "Regulation of generative AI-enabled medical devices"), "Center for Devices and Radiological Health. Docket FDA-2026-N-7874."),
@@ -635,7 +656,7 @@ cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Physician in cardiovas
 <p>Teaches and supervises medical students and internal medicine residents.</p>""") + \
     sec("editorial", "Editorial roles", rows([
         ("2027 to 2029", "Associate Editor, <i>European Heart Journal Open</i>", "European Society of Cardiology, Oxford University Press."),
-        ("Since 2025", "Section Editor, <i>Journal of Precision Health</i>", "Editorial board member from April 2025; Section Editor from December 2026."),
+        ("Since 2026", "Section Editor, <i>Journal of Precision Health</i>", "Editorial board member since April 2025."),
         ("Since 2025", "Editorial Board Member, <i>Cardiovascular Diagnosis and Therapy</i>", ext("https://cdt.amegroups.org/post/view/reviewer-of-the-month-2025", "Reviewer of the Month") + ", April 2025."),
         ("Since 2026", "Early Career Editorial Board Member, <i>Heart Surgery Forum</i>", ""),
         ("2025", "Guest Editor, <i>Cureus</i>", ext("https://www.cureus.com/collections/125", "Digital Frontiers in Cardiovascular Care: AI, Big Data, and Beyond") + "."),
@@ -649,7 +670,7 @@ cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Physician in cardiovas
     ])) + \
     sec("honors", "Honors", rows([
         ("2026", "Champion, ACC Tennessee Chapter Jeopardy", "Team member. The team represents Tennessee at the national competition at ACC.27."),
-        ("2026", "Guardian Angel Award, Ascension Saint Thomas", "Nominated by patients and families."),
+        ("2026", "Guardian Angel Award, Ascension Saint Thomas", "Patients and their loved ones use this award to honor a caregiver."),
         ("2026", "Finalist, ACC Heart Tank Tournament of Champions", "ACC.26, New Orleans."),
         ("2025", "Winner, ACC Heart Tank for the Cardiovascular Investigator", ext("https://www.acc.org/Education-and-Meetings/Meetings/Meeting-Items/2025/07/01/Webinar-Heart-Tank-Interventional-Cardiology", "Interventional cardiology competition") + ", for RAD-SAFE. Unanimous choice of the judges."),
         ("Fellowship", "University of Tennessee travel award", "To represent the university at the ACC annual meeting."),
@@ -676,7 +697,7 @@ cv = head("Neel Navinkumar Patel, MD", "Curriculum vitae. Physician in cardiovas
     ]) + row(fig("capitol", "Tennessee advocacy day at the state capitol, 2025.", "Dr. Patel with colleagues in front of the Tennessee state seal"),
              fig("grandhack", "Mentor at the MIT Grand Hack, 2025.", "Dr. Patel in front of an MIT Hacking Medicine backdrop"))) + \
     sec("societies", "Memberships", "<p>American College of Cardiology, American College of Physicians, American Heart Association, American Medical Association, American Society of Echocardiography, American Society of Nuclear Cardiology, American Society for Preventive Cardiology, European Society of Cardiology, Heart Failure Society of America, Heart Rhythm Society, Society for Cardiovascular Angiography and Interventions, Society of Cardiovascular Computed Tomography, Tennessee Medical Association.</p>") + \
-    sec("pubs", "Publications", f'<p>{npub} journal articles and {len(ABS)} published conference abstracts, cited more than 3,000 times (Google Scholar, December 2026). The complete list is at <a href="/publications/">{SITE.replace("https://", "")}/publications</a>.</p>') + \
+    sec("pubs", "Publications", f'<p>{npub} journal articles and {len(ABS)} published conference abstracts, cited more than 3,200 times (Google Scholar, December 2026). The complete list is at <a href="/publications/">{SITE.replace("https://", "")}/publications</a>.</p>') + \
     sec("lang", "Languages", "<p>English, Gujarati, Hindi.</p>") + print_list()
 page("/cv/", "CV | Neel N. Patel, MD, Cardiovascular Medicine",
      "Training, board certification, editorial roles, honors and service of Neel N. Patel, MD. Download the CV as a PDF.", cv, cls="cv")
@@ -684,7 +705,6 @@ page("/cv/", "CV | Neel N. Patel, MD, Cardiovascular Medicine",
 # ---------- media ----------
 media = head("Talks and media", "Interviews, podcasts, panels and presentations.") + \
     sec("news", "News", rows([
-        ("January 2027", "Begins as Associate Editor, <i>European Heart Journal Open</i>", "Three-year term with the European Society of Cardiology journal."),
         ("December 2026", "Passed the nuclear cardiology board examination", "Certification Board of Nuclear Cardiology."),
         ("November 2026", "Six abstracts at the AHA Scientific Sessions", "National analyses of atrial fibrillation, acute coronary syndrome, pulmonary embolism and cardiovascular-kidney-metabolic syndrome, published in <i>Circulation</i>."),
         ("October 2026", "Joined the Society for Vascular Medicine's Jaff Fellows Leadership Institute", "Cohort IV, through June 2027."),
@@ -716,9 +736,91 @@ media = head("Talks and media", "Interviews, podcasts, panels and presentations.
         ("March 2023", "Frailty and the Watchman device", "Co-author, oral abstract. ACC.23 with the World Congress of Cardiology, New Orleans."),
         ("September 2022", "Frailty in surgical aortic valve replacement", "Presenter, oral abstract. TCT 2022, Boston."),
     ])) + \
-    sec("speaking", "Speaking and interviews", '<p>For talks, panels or comment on cardiac imaging, outcomes research or AI in cardiology, <a href="/contact/">contact Dr. Patel</a>. A portrait is <a href="/assets/neel-patel.jpg" download>available to download</a>.</p>')
+    sec("speaking", "Speaking and interviews", '<p>For talks, panels or comment on cardiac imaging, outcomes research or AI in cardiology, <a href="/contact/">contact Dr. Patel</a>. A <a href="/about/">biography and portrait</a> are ready to use.</p>')
 page("/media/", "Talks and Media | Neel N. Patel, MD",
      "Videos, podcasts, press and talks featuring Neel N. Patel, MD: ACC Heart Tank, CardioNerds, FITs On The Go and more.", media)
+
+# ---------- recognition ----------
+# Who used the work, which paper, and how. Check how the paper is used before adding a line; keep to papers with no shared authors.
+AHA26, J4CS = "10.1161/CIR.0000000000001412", "10.1186/s40560-025-00791-1"
+USES = [
+    ("National statistics", "American Heart Association", doi(AHA26), "2026 Heart Disease and Stroke Statistics", "<i>Circulation</i> 2026",
+     "The Association's yearly reference on heart disease in the United States cites two of his studies: one on social vulnerability and cardiac arrest deaths, one on infant deaths from congenital heart disease.", ["38686873", "39219403"]),
+    ("Expert consensus", "Japanese Circulation Society and Japanese Society of Intensive Care Medicine", doi(J4CS), "Expert consensus statement on the evaluation, treatment and transfer of cardiogenic shock", "<i>Journal of Intensive Care</i> 2025",
+     "The panel lists his study of hospital stent volume among the evidence for two rated statements: choosing the hospital at first medical contact, and round-the-clock catheterization at advanced shock centers.", ["39243243"]),
+    ("Community CPR", "University of Alabama at Birmingham", doi("10.1161/JAHA.125.043469"), "Identifying high-risk cardiac arrest neighborhoods", "<i>Journal of the American Heart Association</i> 2025",
+     "This study, funded by the National Heart, Lung, and Blood Institute, cites his findings in support of using the Social Vulnerability Index to find neighborhoods where CPR training is needed most.", ["38686873"]),
+    ("National health system", "CVD-COVID-UK/COVID-IMPACT Consortium, United Kingdom", doi("10.1002/ejhf.3306"), "Specialized care for acute heart failure throughout the COVID-19 pandemic", "<i>European Journal of Heart Failure</i> 2024",
+     "The paper cites his work as one of the few nationwide analyses of how the pandemic affected heart failure care.", ["37087079"]),
+    ("Artificial intelligence", "University of Arkansas for Medical Sciences and others", doi("10.14797/mdcvj.1917"), "Artificial intelligence in coronary artery disease", "<i>Methodist DeBakey Cardiovascular Journal</i> 2026",
+     f"This review cites his sole-author paper on bias and validation in cardiac AI, published earlier the same year. A {ext(doi('10.3390/medsci14070734'), 'review of AI in cardiothoracic surgery')} in <i>Medical Sciences</i> cites it as well.", ["42264287"]),
+]
+
+
+def use(kind, who, url, title, where, how, ids):
+    his = "; ".join(ext(pub_url(BY[i]), e(BY[i]["title"])) for i in ids)
+    return (f'<article class="use"><p class="kind">{kind}</p><div><h3>{ext(url, title)}</h3><p class="by">{who}. {where}</p><p>{how}</p>'
+            f'<p class="src">His {"studies" if len(ids) > 1 else "paper"}: {his}</p></div></article>')
+
+
+recog = head("Recognition and impact", "How other researchers and medical societies have used Dr. Patel's work, and the roles and awards he has been given. Each entry links to its source where one is public.") + \
+    f"""<div class="wrap"><dl class="facts">
+<div><dt>Citations</dt><dd>{ext(PURL["Google Scholar"], "More than 3,200")}, across clinical papers and Global Burden of Disease reports</dd></div>
+<div><dt>Journal articles</dt><dd><a href="/publications/">{npub}</a>, of which {npub - ngbd} are clinical and cardiovascular</dd></div>
+<div><dt>Journal editorials</dt><dd><a href="#discussed">{len(EDITORIALS)} written</a> about papers he co-authored</dd></div>
+<div><dt>Peer review</dt><dd><a href="/cv/#review">At least 15 journals</a>, since 2021</dd></div>
+</dl></div>""" + \
+    sec("used", "Where the work has been used", '<div class="uses">' + "".join(use(*u) for u in USES) + "</div>") + \
+    sec("discussed", "Discussed in journal editorials", "<p>Editorials that journals published about papers Dr. Patel co-authored.</p><ul class='refs'>" + "".join(
+        f'<li>{ext(doi(d), e(t))}<p>{c}</p><p class="on">On: {ext(pub_url(BY[on]), e(BY[on]["title"]))}</p></li>' for t, c, d, on in EDITORIALS) + "</ul>") + \
+    sec("global", "Global Burden of Disease Study", f"""<p>Dr. Patel is a Senior Collaborator and a co-author, with an international group of researchers, on {ngbd} papers from the study's 2023 round. The study measures illness and death in 204 countries and territories.</p>
+<p>The papers he co-authored include the reports on {ext(pub_url(BY["41092928"]), "causes of death")} and {ext(pub_url(BY["41092926"]), "diseases, injuries and risk factors")} in <i>The Lancet</i>, {ext(pub_url(BY["42814432"]), "heart failure")} in <i>JAMA Cardiology</i> and {ext(pub_url(BY["42525403"]), "LDL cholesterol")} in <i>JAMA</i>. <a href="/publications/?topic=global">See all {ngbd}</a></p>""") + \
+    sec("judging", "Editorial and judging roles", rows([
+        ("2027 to 2029", "Associate Editor, <i>European Heart Journal Open</i>", "European Society of Cardiology, Oxford University Press. The term begins in January 2027."),
+        ("Since 2026", "Section Editor, <i>Journal of Precision Health</i>", "Editorial board member since April 2025."),
+        ("Since 2025", "Editorial Board Member, <i>Cardiovascular Diagnosis and Therapy</i>", "Named " + ext("https://cdt.amegroups.org/post/view/reviewer-of-the-month-2025", "Reviewer of the Month") + ", April 2025."),
+        ("2026", "Abstract and case reviewer, American College of Cardiology", "ACC.27 with the World Congress of Cardiology."),
+        ("2026 to 2027", "Abstract reviewer, American College of Physicians", "Internal Medicine Meeting 2027."),
+        ("Since 2021", "Peer reviewer for at least 15 journals", '<a href="/cv/#review">See the list</a>'),
+    ])) + \
+    sec("awards", "Awards and competitions", rows([
+        ("2025", "Winner, ACC Heart Tank for the Cardiovascular Investigator", ext("https://www.acc.org/Education-and-Meetings/Meetings/Meeting-Items/2025/07/01/Webinar-Heart-Tank-Interventional-Cardiology", "Interventional cardiology competition") + " of the American College of Cardiology, for <a href='/research/#innovation'>RAD-SAFE</a>. " + ext("https://youtu.be/YvjEfLMvYo0", "Watch the session") + "."),
+        ("2026", "Finalist, ACC Heart Tank Tournament of Champions", "ACC.26, New Orleans."),
+        ("2026", "Guardian Angel Award, Ascension Saint Thomas", "Patients and their loved ones use this award to honor a caregiver."),
+        ("2026", "Champion, ACC Tennessee Chapter Jeopardy", "Team member. The team represents Tennessee at ACC.27."),
+        ("2016", "Dr. P.C. Shah Gold Medal", "Highest score in anatomy among medical schools affiliated with Gujarat University."),
+    ]) + row(fig(*STAGE), fig(*ANGEL)) + more("/cv/#honors", "All honors and service")) + \
+    sec("service", "Policy and professional service", rows([
+        ("2026", "Public comments to the FDA on AI and device policy", ext("https://www.regulations.gov/comment/FDA-2026-N-7874-0406", "Generative AI-enabled devices") + " and " + ext("https://www.regulations.gov/comment/FDA-2012-N-1021-0112", "device guidance priorities for 2027") + "."),
+        ("2025 to 2026", "Delegate, Tennessee Medical Association House of Delegates", "Elected by the Resident and Fellow Section."),
+        ("2026 to 2027", "Michael R. Jaff Fellows Leadership Institute", "Selected for Cohort IV, Society for Vascular Medicine."),
+        ("Since 2025", "Clinical Informatics Council", "Ascension Saint Thomas Hospital."),
+    ])) + \
+    sec("method", "About this page", f"<p>Citing papers were found through Europe PMC in December 2026. Papers written with any author of the cited study are not listed under “Where the work has been used.” To report an error, <a href=\"/contact/\">write to Dr. Patel</a>.</p>")
+page("/recognition/", "Recognition and Impact | Neel N. Patel, MD",
+     "How the research of Neel N. Patel, MD, has been used by the American Heart Association and others, with editorial roles, peer review, awards and sources.", recog)
+
+# ---------- biography ----------
+BIO = [
+    "Neel N. Patel, MD, is a physician in cardiovascular medicine and a clinical researcher in Nashville, Tennessee. He is board certified in internal medicine and has passed the board examinations in adult echocardiography and nuclear cardiology. He cares for patients in the hospital, the cardiac intensive care unit and the clinic.",
+    f"His research uses national data to find out who does well after heart attack, cardiac arrest and heart procedures, and why. He is an author of {npub} journal articles. The American Heart Association's 2026 Heart Disease and Stroke Statistics and a Japanese expert consensus on cardiogenic shock have cited his studies. His sole-author review in The American Journal of Cardiology examines bias and validation of artificial intelligence in cardiology.",
+    "He serves as an editor and peer reviewer for cardiology journals. In 2025 he won the American College of Cardiology's Heart Tank competition for interventional cardiology with RAD-SAFE, a proposal to lower radiation exposure in the cath lab.",
+    "He earned his medical degree at B.J. Medical College, Gujarat University, and trained in internal medicine at New York Medical College at Landmark Medical Center and in cardiovascular disease at the University of Tennessee Health Science Center (2024 to 2027). He speaks English, Gujarati and Hindi.",
+]
+
+
+def copy(t): return f'<p><button type="button" data-copy="{e(t)}" hidden>Copy</button></p>'
+
+
+about = head("Biography", "With a portrait, for programs, introductions and news stories.") + \
+    sec("bio", "About Dr. Patel", "".join(f"<p>{e(p)}</p>" for p in BIO) + copy("\n\n".join(BIO))) + \
+    sec("focus", "What he works on", """<h3>Heart imaging</h3><p>Echocardiography, nuclear imaging, cardiac CT and vascular ultrasound. <a href="/patients/#tests">What the tests involve</a></p>
+<h3>Outcomes and fair access to care</h3><p>Who survives heart attack and cardiac arrest, and how place, sex, race and social vulnerability relate to the odds. <a href="/research/">Research</a></p>
+<h3>Safe artificial intelligence</h3><p>How to test AI tools before and after they reach patients. """ + ext(pub_url(BY["42264287"]), "Read the review") + "</p>") + \
+    sec("portrait", "Portrait", '<p><img src="/assets/portrait.jpg" width="240" height="336" alt="Portrait of Dr. Neel Patel in a navy suit and blue tie" loading="lazy"></p><p><a href="/assets/portrait.jpg" download="Neel-N-Patel-MD.jpg">Download the portrait</a></p>') + \
+    sec("name", "Name", "<p>Please write his name as Neel N. Patel, MD. Several physicians and researchers are named Neel Patel, and the middle initial helps readers find the right one. <a href=\"/contact/#profiles\">Profiles that belong to him</a></p>")
+page("/about/", "Biography | Neel N. Patel, MD",
+     "Biography and portrait of Neel N. Patel, MD, physician in cardiovascular medicine and clinical researcher in Nashville, Tennessee.", about)
 
 # ---------- contact ----------
 MAIL = EMAIL
