@@ -189,6 +189,13 @@ summary:hover{color:inherit;text-decoration:underline;text-decoration-color:var(
 .filters .check,.filters button{height:3rem}
 dialog p{color:#d6deea;font-size:1rem;line-height:1.5;text-align:center;margin:.9rem auto 0;max-width:60ch}dialog img{max-height:82vh;margin-inline:auto}
 
+/* patient guides */
+.disclaimer{color:var(--slate);max-width:none;margin:1.25rem 0 0}.disclaimer strong{color:var(--ink)}
+.guides{list-style:none;padding:0;margin:0;max-width:none}.guides a{display:block;border-bottom:1px solid var(--line);padding-block:1.05rem;text-decoration:none;color:var(--ink);transition:border-color .2s,padding .25s}.guides li:first-child a{padding-top:0}.guides a:hover{border-color:var(--brass);padding-left:.6rem}
+.guides strong{display:block;font:400 1.4rem/1.28 var(--serif);letter-spacing:-.01em}.guides span{color:var(--slate)}
+.split li{margin-bottom:.45rem}.guides li{margin:0}
+.logbox{overflow-x:auto;margin-bottom:1.25rem}table{border-collapse:collapse;width:100%}th,td{text-align:left;border:1px solid var(--line);padding:.6rem .8rem;font-weight:400}th{color:var(--slate)}.log td{height:2.6rem}.log th{white-space:nowrap}
+
 /* recognition */
 .split .photos+.more{margin-top:1.75rem}
 .use{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:.4rem 1.5rem;border-top:1px solid var(--line);padding-block:1.9rem}.use:first-child{border-top:0;padding-top:0}
@@ -230,5 +237,6 @@ body{font-size:10.5pt;line-height:1.42}.wrap{width:100%}
 .split{grid-template-columns:36mm minmax(0,1fr);gap:0 7mm;padding-block:4.5mm}.split h2,h2{font-size:14pt;break-after:avoid}
 .rows>div{grid-template-columns:29mm minmax(0,1fr);gap:0 4mm;padding-block:1.3mm;border:0;break-inside:avoid}
 a{color:inherit;text-decoration:none}p,ul{margin-bottom:2mm}
+.logbox{break-inside:avoid;overflow:visible}#more{display:none!important}th,td{padding:1.4mm 2.5mm}.urgent{break-inside:avoid;margin:0 0 3mm}
 .reflist h2{margin:6mm 0 2mm}.reflist h2:first-child{margin-top:0}.reflist h3{font-size:11pt;margin:4mm 0 2mm;break-after:avoid}.reflist ol{max-width:none;padding-left:7mm;font-size:9.5pt}.reflist li{margin-bottom:1.6mm;break-inside:avoid}
 }

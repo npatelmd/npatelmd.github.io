@@ -44,6 +44,8 @@
   }
   addEventListener('hashchange', reveal); reveal();
 
+  d.querySelectorAll('.print').forEach(function (b) { b.hidden = false; b.addEventListener('click', function () { print(); }); });
+
   d.querySelectorAll('[data-copy]').forEach(function (b) {
     if (!navigator.clipboard) return;
     b.hidden = false;

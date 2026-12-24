@@ -492,6 +492,93 @@ home = f"""
 page("/", "Neel N. Patel, MD | Cardiovascular Medicine",
      "Neel N. Patel, MD, is a physician in cardiovascular medicine. Conditions he cares for, heart tests and imaging, where he practices, training, research and contact.", home, cls="home")
 
+# ---------- patient guides ----------
+def bullets(*x): return "<ul>" + "".join(f"<li>{i}</li>" for i in x) + "</ul>"
+
+
+def urgent(t): return f'<div class="wrap"><p class="urgent">{t}</p></div>'
+
+
+def log(cols, n):
+    return ('<div class="logbox"><table class="log"><thead><tr>' + "".join(f"<th scope='col'>{c}</th>" for c in cols) + "</tr></thead><tbody>"
+            + ("<tr>" + "<td></td>" * len(cols) + "</tr>") * n + '</tbody></table></div><p class="noprint"><button type="button" class="print" hidden>Print this page</button></p>')
+
+
+AHA_BP = ("Understanding blood pressure readings, American Heart Association", "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings")
+AHA_HOME = ("Monitoring your blood pressure at home, American Heart Association", "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home")
+AHA_911 = ("Heart attack and stroke symptoms, American Heart Association", "https://www.heart.org/en/about-us/heart-attack-and-stroke-symptoms")
+AHA_EF = ("Ejection fraction, American Heart Association", "https://www.heart.org/en/health-topics/heart-failure/diagnosing-heart-failure/ejection-fraction-heart-failure-measurement")
+BHF_ECHO = ("How to read an echocardiogram report, British Heart Foundation", "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/medical/ask-the-experts/how-to-read-an-echocardiogram-report")
+AHA_HF = ("Managing heart failure symptoms, American Heart Association", "https://www.heart.org/en/health-topics/heart-failure/warning-signs-of-heart-failure/managing-heart-failure-symptoms")
+ML_HF = ("Heart failure: home monitoring, MedlinePlus", "https://medlineplus.gov/ency/patientinstructions/000113.htm")
+ML_ST = ("Stress tests, MedlinePlus", "https://medlineplus.gov/lab-tests/stress-tests/")
+ASNC = ("Cardiac PET stress test patient instructions, American Society of Nuclear Cardiology", "https://www.asnc.org/wp-content/uploads/2024/07/Cardiac-PET-Launch-Kit_Cardiac-PET-Stress-Test-Patient-Instructions.pdf")
+NHLBI_AF = ("Atrial fibrillation, National Heart, Lung, and Blood Institute", "https://www.nhlbi.nih.gov/health/atrial-fibrillation")
+AHA_AF = ("FAQ about AFib, American Heart Association", "https://www.heart.org/en/-/media/Files/Health-Topics/Atrial-Fibrillation/FAQ-About-AFib.pdf")
+BT = ("Patient page on blood thinners, National Library of Medicine", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8208521")
+
+DISCLAIMER = ("<strong>For information only. This is not medical advice.</strong> It does not diagnose or treat any condition, and reading it does not make you a patient of Dr. Patel. "
+              "Always follow the advice of your own care team. In an emergency, call 911.")
+
+GUIDES = [
+    ("warning-signs", "Heart attack and stroke: when to call 911", "The signs to know, and what to do in the first minutes.",
+     "<strong>If you think it might be a heart attack or stroke, call 911 now.</strong> Do not drive yourself, and do not wait to see if it passes.", [
+        ("Signs of a heart attack", bullets("Pressure, squeezing, fullness or pain in the center of the chest that lasts more than a few minutes, or goes away and comes back", "Pain or discomfort in one or both arms, the back, neck, jaw or stomach", "Shortness of breath, with or without chest discomfort", "A cold sweat, nausea or lightheadedness")
+         + "<p>Not everyone has severe chest pain. Shortness of breath, nausea or unusual tiredness may be the main sign, so take new symptoms seriously.</p>"),
+        ("Signs of a stroke", bullets("<strong>Face:</strong> one side droops or feels numb. Ask the person to smile.", "<strong>Arms:</strong> one arm is weak or drifts down when both are raised", "<strong>Speech:</strong> words are slurred, or the person cannot repeat a simple sentence", "<strong>Time:</strong> call 911, even if the signs go away, and note when they began")),
+        ("If someone collapses", "<p>If a person does not respond and is not breathing normally, their heart may have stopped. Call 911, start CPR by pushing hard and fast in the center of the chest, and send someone for an AED. The 911 operator can talk you through it.</p>"),
+        ("While you wait for the ambulance", bullets("Unlock the front door", "Gather your medicine list and tell the crew about blood thinners and allergies", "Take aspirin only if the 911 operator or a clinician tells you to. It can be harmful in some strokes."))],
+     [AHA_911]),
+    ("echo-report", "Understanding your echo report", "What the common words and numbers mean, and what to ask about them.", "", [
+        ("Start with this", "<p>An echo report is written for clinicians, and many results come with long lists of measurements. One number rarely tells the whole story. The person who ordered the test can explain what it means for you.</p>"),
+        ("Ejection fraction (EF)", "<p>This is the share of blood the main pumping chamber pushes out with each beat. No heart pushes out 100 percent.</p>" + bullets("<strong>About 50 to 70 percent:</strong> usually normal", "<strong>41 to 49 percent:</strong> a little lower than normal", "<strong>40 percent or lower:</strong> the heart is pumping less than it should, and treatment can often help")
+         + "<p>Small changes between tests can come from the measurement itself. You can also have heart failure with a normal EF.</p>"),
+        ("Valve words", bullets("<strong>Regurgitation</strong> means a valve leaks. Trace or mild leaks are common and usually not a cause for concern.", "<strong>Stenosis</strong> means a valve is narrowed", "<strong>Mild, moderate, severe</strong> describe how much. Moderate and severe findings need a follow-up plan.")),
+        ("Other common phrases", bullets("<strong>Left ventricular hypertrophy:</strong> the main pumping chamber has thicker walls, often from high blood pressure", "<strong>Diastolic dysfunction:</strong> the heart is stiffer when it relaxes and fills", "<strong>Wall motion abnormality:</strong> one area moves less than the rest, sometimes from a past heart attack", "<strong>Technically difficult study:</strong> the pictures were hard to get. It does not mean something is wrong with your heart.")),
+        ("Questions to ask", bullets("Is anything on this report new, or changed since my last one?", "Does it explain my symptoms?", "Do I need treatment, another test or a repeat echo? When?"))],
+     [AHA_EF, BHF_ECHO]),
+    ("stress-test", "Getting ready for a stress test", "How to prepare for a treadmill, nuclear or PET stress test.", "", [
+        ("Follow your lab's sheet first", "<p>Labs differ on food, caffeine and medicines. If your instructions say something different from this page, follow your instructions. Call if anything is unclear, because the wrong preparation can mean a repeat visit.</p>"),
+        ("Before the test", bullets("<strong>Caffeine:</strong> many labs ask you to avoid it for 12 to 24 hours before a nuclear or PET test. That includes coffee, tea, soda, energy drinks, chocolate, decaf, and some headache medicines.", "<strong>Food:</strong> you will usually be asked not to eat for a few hours", "<strong>Smoking:</strong> do not smoke or use nicotine for at least a few hours", "<strong>Clothes:</strong> wear a loose top and walking shoes")),
+        ("Ask about your medicines", "<p>Do not stop any medicine on your own. Ask ahead of time about:</p>" + bullets("Heart and blood pressure medicines, including beta blockers and nitrates", "Diabetes medicines and insulin, since you may not be eating", "Asthma or lung medicines, including theophylline. Bring your inhaler.", "Dipyridamole")),
+        ("Tell the team before you start", bullets("If you are or could be pregnant, or are breastfeeding", "If you have asthma or COPD", "If you have had chest pain at rest, or new symptoms since the test was ordered", "If you cannot walk on a treadmill. A medicine can be used instead.")),
+        ("During and after", "<p>The team watches your heart tracing and blood pressure the whole time. The medicine used in place of exercise can cause flushing, shortness of breath, chest discomfort or nausea, which usually pass quickly. Tell the team right away about any symptom. You can usually eat, drink and return to normal activity afterward.</p><p>A normal result is reassuring, but it does not rule out all heart disease. If symptoms return, call.</p>")],
+     [ML_ST, ASNC]),
+    ("home-blood-pressure", "Checking your blood pressure at home", "How to get a reading you can trust, what the numbers mean, and a log to print.",
+     "<strong>Higher than 180 on top or 120 on the bottom?</strong> If you also have chest pain, shortness of breath, back pain, numbness, weakness, a change in vision or trouble speaking, call 911. If you feel well, wait five minutes and check again. If it is still that high, contact your care team right away.<br><br><strong>Pregnant, or gave birth in the past six weeks?</strong> The limits are lower. At 160/110 or higher, call your maternity team immediately, even if you feel well. At 140/90 or higher, call them the same day. At either level, call 911 if you also have a severe headache, a change in vision, belly or chest pain, marked swelling or shortness of breath.", [
+        ("Choose the right cuff", bullets("Use an automatic monitor with a cuff for the upper arm. Wrist and finger monitors are less reliable.", "Measure around your upper arm and buy the cuff size that fits. The wrong size gives a wrong reading.", "Look for a tested model at " + ext("https://www.validatebp.org/", "validatebp.org"), "Bring it to a visit about once a year to compare it with the office monitor")),
+        ("Take the reading", "<ol><li>For 30 minutes before, avoid caffeine, smoking and exercise. Use the bathroom.</li><li>Sit with your back supported, feet flat and legs uncrossed. Rest quietly for five minutes.</li><li>Put the cuff on bare skin, with your arm resting on a table at heart level.</li><li>Do not talk or use your phone.</li><li>Take two readings, one minute apart, and write both down.</li></ol><p>Check at the same times each day. Your care team can tell you how often.</p>"),
+        ("What the numbers mean", '<div class="logbox"><table><thead><tr><th scope="col">Category</th><th scope="col">Top number</th><th scope="col">Bottom number</th></tr></thead><tbody><tr><td>Normal</td><td>Below 120</td><td>and below 80</td></tr><tr><td>Elevated</td><td>120 to 129</td><td>and below 80</td></tr><tr><td>High, stage 1</td><td>130 to 139</td><td>or 80 to 89</td></tr><tr><td>High, stage 2</td><td>140 or higher</td><td>or 90 or higher</td></tr></tbody></table></div><p>One high reading is not a diagnosis. The pattern over days matters most. These numbers are for adults who are not pregnant.</p>'
+         "<p>Do not stop or change a medicine because of a home reading. Call if your numbers stay above your goal, or if you feel dizzy or faint with low numbers.</p>"),
+        ("Your log", log(["Date", "Morning 1", "Morning 2", "Evening 1", "Evening 2"], 7))],
+     [AHA_BP, AHA_HOME, ("Blood pressure categories in pregnancy, American Heart Association", "https://www.heart.org/-/media/GRFW-Files/Know-Your-Risk/Maternal-Health/Pregnancy_Blood_Pressure_Categories.pdf?sc_lang=en")]),
+    ("heart-failure", "Living with heart failure day to day", "Daily weights, what to watch for, and when to call.",
+     "<strong>Call 911</strong> for severe trouble breathing, chest pain, fainting, pink foamy spit, or new confusion.", [
+        ("Weigh yourself every morning", "<p>Weight can rise from extra fluid before you feel any different. Use the same scale each morning, after using the bathroom, before eating, in similar clothes. Write it down.</p>"),
+        ("Call your care team the same day if", bullets("You gain more than 2 to 3 pounds in a day, or more than 5 pounds in a week. Your team may give you a different number.", "Your feet, ankles, legs or belly swell more", "You are more short of breath, or need more pillows to sleep", "You are much more tired, or have a cough that will not go away", "You feel dizzy, or your heartbeat is very fast, very slow or irregular", "You are vomiting, have diarrhea, or cannot eat or drink. Some medicines may need to be adjusted.")),
+        ("Every day", bullets("Take your medicines, even when you feel well. Do not stop one without asking.", "Limit salt. Most of it comes from packaged and restaurant food, so check labels.", "Limit fluids only if your team tells you to, and to the amount they give you", "Stay active in the way your team recommends. Ask about cardiac rehab.")),
+        ("Ask before you take", bullets("Ibuprofen, naproxen and similar pain relievers. They can make the body hold fluid.", "Cold medicines with a decongestant", "Salt substitutes, which often contain potassium", "Herbal products and supplements")),
+        ("Your log", log(["Date", "Weight", "Blood pressure", "Swelling or breathing", "Notes"], 7))],
+     [AHA_HF, ML_HF, ("Avoiding medicines that make heart failure worse, Kaiser Permanente", "https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.heart-failure-avoiding-medicines-that-make-symptoms-worse.zp4024")]),
+    ("atrial-fibrillation", "Atrial fibrillation and preventing stroke", "What AFib is, why stroke matters, and living with a blood thinner.",
+     "<strong>Call 911</strong> for face drooping, arm weakness, trouble speaking, chest pain, fainting, a serious fall or a blow to the head while on a blood thinner, or bleeding that will not stop.", [
+        ("What it is", "<p>In atrial fibrillation, or AFib, the upper chambers of the heart quiver instead of beating in rhythm. Some people feel fluttering, a racing heart, tiredness or lightheadedness. Others feel nothing.</p>"),
+        ("Why stroke matters", "<p>Blood can pool in the heart and form a clot, which can travel to the brain. AFib can raise the risk of stroke up to five times. Your own risk depends on your age and health, including high blood pressure, diabetes, heart failure and past stroke. AFib that comes and goes can still cause a stroke.</p>"),
+        ("If you take a blood thinner", bullets("Take it exactly as prescribed. Missing doses leaves you unprotected.", "Do not stop it, even for a procedure, unless the clinician who manages it tells you how", "Refill it before you run out", "Tell every doctor, dentist and pharmacist that you take it", "Ask before taking aspirin, ibuprofen, naproxen or supplements")),
+        ("Call your care team for", bullets("Black or bloody stools, or red or brown urine. If you also feel weak or faint, call 911.", "Nosebleeds or bleeding gums that keep coming back", "Large bruises you cannot explain", "A heartbeat that stays fast, or symptoms that are getting worse")),
+        ("What else helps", bullets("Control blood pressure", "Ask about a sleep apnea test if you snore or wake up tired", "Cut back on alcohol", "Stay active and work toward a healthy weight")),
+        ("Questions to ask", bullets("What is my risk of stroke, and do I need a blood thinner?", "Is the goal to control my heart rate, or my rhythm?", "Would a procedure such as an ablation help me?"))],
+     [NHLBI_AF, AHA_AF, BT]),
+]
+
+for slug, t, sub, alert, parts, srcs in GUIDES:
+    body = head(t, sub) + (urgent(alert) if alert else "") + f'<div class="wrap"><p class="disclaimer">{DISCLAIMER}</p></div>' + "".join(sec(re.sub("[^a-z]+", "-", h.lower()).strip("-"), h, b) for h, b in parts) + \
+        sec("sources", "Sources", '<ul class="plain">' + "".join(f"<li>{ext(u, n)}</li>" for n, u in srcs) + "</ul>") + \
+        sec("more", "More guides", '<ul class="plain">' + "".join(f'<li><a href="/patients/{g[0]}/">{g[1]}</a></li>' for g in GUIDES if g[0] != slug) + '</ul>' + more("/patients/", "Patient care"))
+    page(f"/patients/{slug}/", f"{t} | Neel N. Patel, MD", sub + " A plain-language guide for patients.", body,
+         [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": t, "description": sub, "url": f"{SITE}/patients/{slug}/", "dateModified": UPDATED,
+           "audience": {"@type": "PeopleAudience", "audienceType": "Patient"}, "publisher": {"@id": SITE + "/#neel-patel"}}])
+
 # ---------- patients ----------
 patients = head("Patient care", "Conditions Dr. Patel cares for, what heart tests involve, and how to see him.") + \
     '<div class="wrap"><p class="urgent"><strong>Chest pain, trouble breathing, fainting, or sudden weakness on one side?</strong> Call 911 now. Do not use this website or email for an emergency.</p></div>' + \
@@ -500,6 +587,7 @@ patients = head("Patient care", "Conditions Dr. Patel cares for, what heart test
 {f"<p>{TRAINING_NOTE}</p>" if TRAINING_NOTE else ""}
 <p>He speaks English, Gujarati and Hindi.</p>
 <p>He received the Guardian Angel Award at Ascension Saint Thomas in 2026. The program lets patients and their loved ones honor a caregiver who made a difference.</p></div>{fig("whitecoat", "", "Dr. Patel in a white coat", sizes="(max-width:48rem) 92vw, 26vw")}</div>""") + \
+    sec("guides", "Guides for patients", '<ul class="guides">' + "".join(f'<li><a href="/patients/{g[0]}/"><strong>{g[1]}</strong><span>{g[2]}</span></a></li>' for g in GUIDES) + f'</ul><p class="disclaimer">{DISCLAIMER}</p>') + \
     sec("conditions", "Conditions", "".join(f'<h3 id="{i}">{t}</h3><p>{d}</p>' for i, t, d in CONDITIONS)) + \
     sec("tests", "Heart tests", '<div class="tests">' + "".join(f'<details id="{re.sub("[^a-z]+", "-", t.lower().split(" (")[0]).strip("-")}"><summary>{t}</summary><p>{d}</p></details>' for t, d in TESTS)
         + "</div><p>These are general descriptions. Follow the instructions your own care team gives you, since they may differ.</p>" + row(fig(*CATH), fig("procedure", "", "Dr. Patel and a colleague in sterile gowns during a catheter procedure"), fig("apron", "", "Dr. Patel in a mask, cap and orange lead apron"))) + \
@@ -836,7 +924,7 @@ page("/contact/", "Contact | Neel N. Patel, MD",
 page("/404.html", "Page not found | Neel N. Patel, MD", "This page does not exist.", head("Page not found", "The address may have changed.")
      + '<div class="wrap"><p>Try the <a href="/">home page</a>, the <a href="/publications/">publication list</a> or <a href="/contact/">contact details</a>.</p></div>')
 
-paths = ["/"] + [h for h, _ in NAV]
+paths = ["/"] + [h for h, _ in NAV] + ["/about/"] + [f"/patients/{g[0]}/" for g in GUIDES]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod></url>\n" for p in paths) + "</urlset>\n")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
