@@ -28,4 +28,4 @@ Photographs are in `assets/photos/`, each as a full-size `.webp` and a 640-pixel
 
 ## Recognition and biography
 
-The list of papers that used this work is `USES` in `build.py`. Add an entry only after reading how the citing paper uses the study, and only if the two papers share no authors. The two biographies are `BIO_S` and `BIO_L`.
+The list of papers that used this work is `USES` in `build.py`. Add an entry only after reading how the citing paper uses the study, and only if the two papers share no authors. The biography is `BIO`.
