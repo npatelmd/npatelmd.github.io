@@ -190,6 +190,7 @@ summary:hover{color:inherit;text-decoration:underline;text-decoration-color:var(
 dialog p{color:#d6deea;font-size:1rem;line-height:1.5;text-align:center;margin:.9rem auto 0;max-width:60ch}dialog img{max-height:82vh;margin-inline:auto}
 
 /* patient guides */
+.disclaimer{color:var(--slate);max-width:none;margin:1.25rem 0 0}.disclaimer strong{color:var(--ink)}
 .guides{list-style:none;padding:0;margin:0;max-width:none}.guides a{display:block;border-bottom:1px solid var(--line);padding-block:1.05rem;text-decoration:none;color:var(--ink);transition:border-color .2s,padding .25s}.guides li:first-child a{padding-top:0}.guides a:hover{border-color:var(--brass);padding-left:.6rem}
 .guides strong{display:block;font:400 1.4rem/1.28 var(--serif);letter-spacing:-.01em}.guides span{color:var(--slate)}
 .split li{margin-bottom:.45rem}.guides li{margin:0}

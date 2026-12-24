@@ -517,6 +517,9 @@ NHLBI_AF = ("Atrial fibrillation, National Heart, Lung, and Blood Institute", "h
 AHA_AF = ("FAQ about AFib, American Heart Association", "https://www.heart.org/en/-/media/Files/Health-Topics/Atrial-Fibrillation/FAQ-About-AFib.pdf")
 BT = ("Patient page on blood thinners, National Library of Medicine", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8208521")
 
+DISCLAIMER = ("<strong>For information only. This is not medical advice.</strong> It does not diagnose or treat any condition, and reading it does not make you a patient of Dr. Patel. "
+              "Always follow the advice of your own care team. In an emergency, call 911.")
+
 GUIDES = [
     ("warning-signs", "Heart attack and stroke: when to call 911", "The signs to know, and what to do in the first minutes.",
      "<strong>If you think it might be a heart attack or stroke, call 911 now.</strong> Do not drive yourself, and do not wait to see if it passes.", [
@@ -569,8 +572,8 @@ GUIDES = [
 ]
 
 for slug, t, sub, alert, parts, srcs in GUIDES:
-    body = head(t, sub) + (urgent(alert) if alert else "") + "".join(sec(re.sub("[^a-z]+", "-", h.lower()).strip("-"), h, b) for h, b in parts) + \
-        sec("sources", "Sources", '<ul class="plain">' + "".join(f"<li>{ext(u, n)}</li>" for n, u in srcs) + "</ul><p>This guide is general information. It does not replace advice from the people who care for you.</p>") + \
+    body = head(t, sub) + (urgent(alert) if alert else "") + f'<div class="wrap"><p class="disclaimer">{DISCLAIMER}</p></div>' + "".join(sec(re.sub("[^a-z]+", "-", h.lower()).strip("-"), h, b) for h, b in parts) + \
+        sec("sources", "Sources", '<ul class="plain">' + "".join(f"<li>{ext(u, n)}</li>" for n, u in srcs) + "</ul>") + \
         sec("more", "More guides", '<ul class="plain">' + "".join(f'<li><a href="/patients/{g[0]}/">{g[1]}</a></li>' for g in GUIDES if g[0] != slug) + '</ul>' + more("/patients/", "Patient care"))
     page(f"/patients/{slug}/", f"{t} | Neel N. Patel, MD", sub + " A plain-language guide for patients.", body,
          [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": t, "description": sub, "url": f"{SITE}/patients/{slug}/", "dateModified": UPDATED,
@@ -584,7 +587,7 @@ patients = head("Patient care", "Conditions Dr. Patel cares for, what heart test
 {f"<p>{TRAINING_NOTE}</p>" if TRAINING_NOTE else ""}
 <p>He speaks English, Gujarati and Hindi.</p>
 <p>He received the Guardian Angel Award at Ascension Saint Thomas in 2026. The program lets patients and their loved ones honor a caregiver who made a difference.</p></div>{fig("whitecoat", "", "Dr. Patel in a white coat", sizes="(max-width:48rem) 92vw, 26vw")}</div>""") + \
-    sec("guides", "Guides for patients", '<ul class="guides">' + "".join(f'<li><a href="/patients/{g[0]}/"><strong>{g[1]}</strong><span>{g[2]}</span></a></li>' for g in GUIDES) + "</ul>") + \
+    sec("guides", "Guides for patients", '<ul class="guides">' + "".join(f'<li><a href="/patients/{g[0]}/"><strong>{g[1]}</strong><span>{g[2]}</span></a></li>' for g in GUIDES) + f'</ul><p class="disclaimer">{DISCLAIMER}</p>') + \
     sec("conditions", "Conditions", "".join(f'<h3 id="{i}">{t}</h3><p>{d}</p>' for i, t, d in CONDITIONS)) + \
     sec("tests", "Heart tests", '<div class="tests">' + "".join(f'<details id="{re.sub("[^a-z]+", "-", t.lower().split(" (")[0]).strip("-")}"><summary>{t}</summary><p>{d}</p></details>' for t, d in TESTS)
         + "</div><p>These are general descriptions. Follow the instructions your own care team gives you, since they may differ.</p>" + row(fig(*CATH), fig("procedure", "", "Dr. Patel and a colleague in sterile gowns during a catheter procedure"), fig("apron", "", "Dr. Patel in a mask, cap and orange lead apron"))) + \
