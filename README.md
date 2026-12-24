@@ -25,3 +25,7 @@ The typeface is Mona Sans, under the SIL Open Font License (`assets/fonts/LICENS
 ## Photographs
 
 Photographs are in `assets/photos/`, each as a full-size `.webp` and a 640-pixel `-s.webp`. They are always shown whole, never cropped. To add one, save both files, add its width and height to `data/photos.json`, and use `fig("name", "Caption", "Description for screen readers")` in `build.py`; `row(...)` puts several side by side at one height. Certificate numbers and the Guardian Angel donor's name were removed, and the cath lab monitor was blurred, before the pictures were added.
+
+## Recognition and biography
+
+The list of papers that used this work is `USES` in `build.py`. Add an entry only after reading how the citing paper uses the study, and only if the two papers share no authors. The two biographies are `BIO_S` and `BIO_L`.
